@@ -37,10 +37,20 @@ the low byte of the first `q` as the worker id; on allocation failure it still
 sends the `hqqqE` reply with cmd 0x5A and a failure value. The queue object is
 shared with the session at `session+0xC0`.
 
+## Implemented failure/queue transitions
+
+With no room or queue state (the verified private-test scenario), the original
+answers the eight matchmaking requests listed above with compact failure
+packets. Those transitions are implemented in
+`ArenaLobby/src/Arena/ArenaLobbyDaemon.cpp` and verified byte-for-byte by
+`tests/verify_match_replies.py` (9/9 PASS, including ping). The reply echoes
+the request's ids and appends a command-specific result code read directly
+from the decompiled `Session_SendFmt` calls.
+
 ## Not yet implemented
 
-Queue membership, rating-band movement, arena reservation and match-result
-broadcasts are large state machines spanning `sub_1FB00`..`sub_289E0` and the
-`RoomTask`/`ArenaMatchingQueue` classes. Their observable heartbeat and command
-formats are reproduced by this reconstruction, but the internal transitions
-are documented here rather than reimplemented.
+Successful-path queue membership, rating-band movement, arena reservation and
+match-result broadcasts are large state machines spanning
+`sub_1FB00`..`sub_289E0` and the `RoomTask`/`ArenaMatchingQueue` classes. They
+require a live room/arena peer to reach; only their formats and heartbeat are
+reproduced here.

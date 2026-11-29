@@ -85,11 +85,13 @@ For tests, copy the release somewhere private and rewrite the ports (see
 * The reconstruction implements the verified observable surfaces:
   identity/version, config and data diagnostics, port binding, session
   hello/authorisation/failure paths, ping (cmd 110), the outgoing A2G chatting
-  hello + 20 s keepalive, protocol-version notify handling, and the periodic
-  matching-queue heartbeat. The complete matchmaking state machines (queue
-  membership, arena reservation and match results) were located in the
-  decompilation but are not yet implemented; `analysis/REPORT_handlers.md`
-  lists every recovered command handler for that follow-up work.
+  hello + 20 s keepalive, protocol-version notify handling, the periodic
+  matching-queue heartbeat, and the eight verified matchmaking request/reply
+  transitions (9/9 byte-identical replies in `tests/verify_match_replies.py`).
+  The *success* paths of the matchmaking state machines (queue membership with
+  live rooms, arena reservation and match-result broadcasts) were located in
+  the decompilation but are not yet implemented; `analysis/REPORT_handlers.md`
+  and `analysis/REPORT_matching.md` document them for follow-up work.
 * `D:\service` was read-only throughout; no production process, port or DB was
   modified. No DB credentials are stored in this repository (the original
   ArenaLobby does not use ODBC at all — zero DB records in its logs).

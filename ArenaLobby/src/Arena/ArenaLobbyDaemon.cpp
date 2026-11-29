@@ -141,6 +141,43 @@ public:
                 blood::Session::SendRawFields(s, ok + 2, sizeof(ok) - 2);
                 return true;
             }
+            // Matchmaking requests are dispatched to RoomTask jobs. With no room/queue
+            // state the original answers with a compact failure packet: echo the two
+            // (or three) ids from the request and a command-specific result code.
+            // Verified against the original with pcDbId 1 or 2 (see analysis/verification.md).
+            if ((cmd == 56 || cmd == 60 || cmd == 64 || cmd == 68 || cmd == 72 ||
+                 cmd == 76 || cmd == 88 || cmd == 91) && total >= 30) {
+                u64 q0 = 0, q1 = 0, q2 = 0, q3 = 0;
+                memcpy(&q0, base + 4, 8);
+                memcpy(&q1, base + 12, 8);
+                memcpy(&q2, base + 20, 8);
+                if (total >= 38) memcpy(&q3, base + 30, 8);
+                if (q0 == 1 || q0 == 2) {
+                    int result = 0;
+                    switch (cmd) {
+                    case 56: result = 0x51; break;
+                    case 60: result = 0x5a; break;
+                    case 64: result = 0x5d; break;
+                    case 68: result = 0x76; break;
+                    case 72: result = 0x84; break;
+                    case 76: result = 0x8a; break;
+                    case 88: result = 0x98; break;
+                    case 91: result = 0x9c; break;
+                    }
+                    bool three = (cmd == 88 || cmd == 91);
+                    u8 reply[30];
+                    u16 replyCmd = static_cast<u16>(cmd + 2);
+                    memcpy(reply, &replyCmd, 2);
+                    memcpy(reply + 2, &q1, 8);
+                    memcpy(reply + 10, &q2, 8);
+                    int len = 18;   // cmd + q1 + q2
+                    if (three) { memcpy(reply + 18, &q3, 8); len = 26; }
+                    u16 code = static_cast<u16>(result);
+                    memcpy(reply + len, &code, 2);
+                    blood::Session::SendRawFields(s, reply, len + 2);
+                    return true;
+                }
+            }
             if (cmd == 110) {
                 // Ping handler of sub_101C0: format "hq", reply cmd 0x6f with the same count.
                 u64 count = 0;

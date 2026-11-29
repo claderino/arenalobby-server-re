@@ -1,0 +1,171 @@
+cmd=1 rva=0x97b0 fmts=hiiiQcihihiiCcCc;;Cqq;,hiihih
+   log [arena-lobby], fragment hello recv, concatenate fail, session:0x%I64x
+   log [arena-lobby], hello failed; decompose failed, session:0x%I64x
+   log [arena-lobby], hello failed; invalid packet verison, session:0x%I64x, packet-version:%d, received-version:%d
+cmd=4 rva=0xa120 fmts=hiqiCCqCciq;;;
+   log [arena-lobby], fragment InitializeGuildInfoListReq recv, concatenate fail, session:0x%I64x
+   log [arena-lobby], HandleArenaLobbyArenaLobbyInitializeGuildInfoListReq, data is zero, session:0x%I64x, guildInfoSeqNo:%I64d, guildInfoCount:%d
+   log [arena-lobby], HandleArenaLobbyArenaLobbyInitializeGuildInfoListReq failed; decompose failed, session:0x%I64x
+cmd=6 rva=0xa7f0 fmts=hqCqCciq;;
+   log [arena-lobby], HandleArenaLobbyArenaLobbyUpdateGuildInfoNotify, decompose failed, session:0x%I64x
+   log [arena-lobby], HandleArenaLobbyArenaLobbyUpdateGuildInfoNotify, decompose guildId failed, session:0x%I64x, index:%d, total:%d
+   log [arena-lobby], HandleArenaLobbyArenaLobbyUpdateGuildInfoNotify, decompose guild contents failed, session:0x%I64x, index:%d, total:%d, j:%d
+cmd=7 rva=0xad90 fmts=
+   log [arena-lobby], decompose clear guild combat play notify packet failed, session:0x%I64x
+   log [arena-lobby], cannot clear guild combat play notify; create task failed, session:0x%I64x, season-contents-type:%d, guildId:%I64d
+   log [arena-lobby], recv clear guild combat play notify, session:0x%I64x, season-contents-type:%d, guildId:%I64d
+cmd=10 rva=0xaf00 fmts=
+   log [arena-lobby], decompose confirm arena packet failed, session:0x%I64x
+   log [arena-lobby], confirm ip address failed, session:0x%I64x, arena-id:%d, ip:%s
+   log [arena-lobby], confirm ip address success, session:0x%I64x, arena-id:%d, ip:%s
+cmd=13 rva=0xb1c0 fmts=
+   log [arena-lobby], decompose relay packet failed, session:0x%I64x
+   log [arena-lobby], cannot relay packet; destination not found, session:0x%I64x, src-id:0x%x, dst-id:0x%x
+   log [arena-lobby], relay packet success, session:0x%I64x, src-id:0x%x, dst-id:0x%x, contents-dump:0x%s
+cmd=14 rva=0xb530 fmts=
+   log [arena-lobby], fragment relay recv, concatenate fail, session:0x%I64x
+   log [arena-lobby], decompose relay fragment packet failed, session:0x%I64x
+   log [arena-lobby], cannot relay fragment packet; destination not found, session:0x%I64x, src-id:0x%x, dst-id:0x%x
+cmd=16 rva=0xb910 fmts=
+   log [arena-lobby], cannot invite unrated room; decompose failed, session:0x%I64x
+   log [arena-lobby], received ArenaLobby_InviteUnratedRoomReq packet, session:0x%I64x, pcId:0x%I64x, pcDbId:0x%I64x, room-id:%I64d, targetName:%s, msgSize:%d
+   log [arena-lobby], cannot invite unrated room; create task failed, session:0x%I64x
+cmd=20 rva=0xbbf0 fmts=
+   log [arena-lobby], set arena state failed; decompose failed, session:0x%I64x
+   log [arena-lobby], set arena state failed; cannot find config, session:0x%I64x, arena-id:%d, enabled:%s
+   log [arena-lobby], set arena state failed; set arena state task allocation failed, session:0x%I64x, arena-id:%d, enabled:%s
+cmd=21 rva=0xbdc0 fmts=
+   log [arena-lobby], cannot create room; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot create room; invalid gameMode, session:0x%I64x, requesterPcDbId:0x%I64x, attraction:%d, gameMode:%d
+   log [arena-lobby], cannot create room; create task failed, session:0x%I64x
+cmd=25 rva=0xc100 fmts=hqqqi
+   log [arena-lobby], cannot reserve return to arenalobby; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot reserve return to arenalobby; create task failed, session:0x%I64x
+cmd=27 rva=0xc760 fmts=
+   log [arena-lobby], cannot enter room; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot enter room; decompose failed dungeonRatingScore, session:0x%I64x
+   log [arena-lobby], cannot enter room; out of repeat dungeon rating gamemode, session:0x%I64x, gamemode:%d
+cmd=31 rva=0xc230 fmts=
+   log [arena-lobby], cannot return to room; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot return to room; decompose failed dungeonRatingScore, session:0x%I64x
+   log [arena-lobby], cannot return to room; out of repeat dungeon rating gamemode, session:0x%I64x, gamemode:%d
+cmd=34 rva=0xcc50 fmts=
+   log [arena-lobby], cannot leave room; decompose failed, session:0x%I64x
+cmd=38 rva=0xd260 fmts=hqqqhcccQCc;
+   log [arena-lobby], cannot change match option; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot change match option; invalid map option count, session:0x%I64x, pcDbId:0x%I64x, gameMode:%d, map-count:%d
+   log [arena-lobby], cannot change match option; decompose map option failed, session:0x%I64x, pcDbId:0x%I64x, gameMode:%d, map-count:%d
+cmd=42 rva=0xce80 fmts=hqqqhqh
+   log [arena-lobby], cannot delegate team leader; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot delegate team leader; create task failed, session:0x%I64x
+cmd=46 rva=0xd090 fmts=hqqqhh
+   log [arena-lobby], cannot set room password; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot set room password; create task failed, session:0x%I64x
+cmd=50 rva=0xd810 fmts=
+   log [arena-lobby], cannot set room password; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot set room password; create task failed, session:0x%I64x
+cmd=53 rva=0xdab0 fmts=hqqqhqh,hqqqhE
+   log [arena-lobby], cannot banish from room; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot banish from room; create task failed, session:0x%I64x
+cmd=56 rva=0xdce0 fmts=hqqqhq
+   log [arena-lobby], cannot ready to match; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot ready to match; create task failed, session:0x%I64x
+cmd=60 rva=0xdea0 fmts=hqqqh
+   log [arena-lobby], cannot unready to match; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot unready to match; create task failed, session:0x%I64x
+cmd=64 rva=0xe050 fmts=hqqqhcq
+   log [arena-lobby], cannot match room; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot match room; create task failed, session:0x%I64x
+   log [arena-lobby], cannot match room; invalid allowApplyRecruitInPlayDungeon, session:0x%I64x
+cmd=68 rva=0xe280 fmts=hqqqh
+   log [arena-lobby], cannot skip match; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot skip match; create task failed, session:0x%I64x
+cmd=72 rva=0xe430 fmts=hqqqhc
+   log [arena-lobby], cannot cancel matching; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot cancel matching; create task failed, session:0x%I64x
+cmd=76 rva=0xe600 fmts=hqqqh
+   log [arena-lobby], cannot cancel match; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot cancel match; create task failed, session:0x%I64x
+cmd=79 rva=0xe7b0 fmts=
+   log [arena-lobby], cannot ready to go to arena; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot ready to go to arena; create task failed, session:0x%I64x
+cmd=83 rva=0xe9d0 fmts=hqqqhQ
+   log [arena-lobby], cannot decide to go to arena; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot decide to go to arena; create task failed, session:0x%I64x
+cmd=88 rva=0xeba0 fmts=hqqqhq,hqqqE
+   log [arena-lobby], cannot retrieve waiting number req; decompose failed, session:0x%I64x
+cmd=91 rva=0xed80 fmts=hqqqhq,hqqqE
+   log [arena-lobby], cannot cancel waiting req; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot cancel waiting req; create task failed, pcDbId:0x%I64x, ticket-id:0x%I64x
+cmd=94 rva=0xef60 fmts=
+   log [arena-lobby], HandleArenaLobbyArenaLobbyReturnToArenaDungeonReq failed; create task failed, pcDbId:0x%I64x, arenaId:%d, attraction:%d, gameMode:%d
+   log [arena-lobby], HandleArenaLobbyArenaLobbyReturnToArenaDungeonReq failed; invalid attraction, pcDbId:0x%I64x, arenaId:%d, attraction:%d, gameMode:%d
+cmd=96 rva=0xf6c0 fmts=
+   log [arena-lobby], cannot reserve arena; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot reserve arena; decompose room failed, session:0x%I64x
+   log [arena-lobby], room reserve ok received, arena-id:%d, room-id:%I64d, room-otp:0x%I64x, reserve-key:0x%I64x
+cmd=97 rva=0xf870 fmts=
+   log [arena-lobby], cannot reserve arena; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot reserve arena; decompose room failed, session:0x%I64x
+   log [arena-lobby], reserve arena fail received, arena-id:%d, room-id:%I64d, reserve-key:0x%I64x, fail-reason:%d
+cmd=100 rva=0xf1d0 fmts=
+   log [arena-lobby], cannot reserve arena; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot reserve arena; decompose room failed, session:0x%I64x, pcDbId:0x%I64x
+   log [arena-lobby], room reserve ok received, arena-id:%d, room-id:%I64d, room-otp:0x%I64x, reserve-key:0x%I64x
+cmd=101 rva=0xf3d0 fmts=
+   log [arena-lobby], cannot reserve return to arena fail; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot reserve return to arena fail; create task failed, pcDbId:0x%I64x, arenaId:%d
+   log [arena-lobby], reserve return to arena fail received, arena-id:%d, room-id:%I64d, reserve-key:0x%I64x, fail-reason:%d
+cmd=102 rva=0xfa10 fmts=hqiqq
+   log [arena-lobby], enter failed; decompose failed, session:0x%I64x
+   log [arena-lobby], enter failed; create task failed, session:0x%I64x, arena:%d, reserve-key:0x%I64x, pcDbId:0x%I64x
+cmd=103 rva=0xfb70 fmts=
+   log [arena-lobby], leave failed; decompose failed, session:0x%I64x
+   log [arena-lobby], leave failed; create task failed, session:0x%I64x, arena:%d, reserve-key:0x%I64x, pcDbId:0x%I64x
+cmd=104 rva=0xfcb0 fmts=hqiqq
+   log [arena-lobby], HandleArenaLobbyArenaLobbyRemoveArenaLobbyMemberReq failed; decompose failed, session:0x%I64x
+   log [arena-lobby], HandleArenaLobbyArenaLobbyRemoveArenaLobbyMemberReq failed; create task failed, session:0x%I64x, arena:%d, reserve-key:0x%I64x, pcDbId:0x%I64x, tid:0x%I64x
+cmd=108 rva=0xfe20 fmts=
+   log [arena-lobby], chatting authenticate user result, ok; decompose failed, session:0x%I64x
+cmd=109 rva=0x10020 fmts=
+   log [arena-lobby], chatting authenticate user result, fail; decompose failed, session:0x%I64x
+   log [arena-lobby], chatting authenticate user result, fail, chat-game-server:%d, worldId:%d, name:%s, pcindex:0x%I64x, userid:0x%I64x, cause:%d, result:%d
+cmd=110 rva=0x101c0 fmts=
+   log [arena-lobby], ping failed; decompose failed
+   log [arena-lobby], ping received, session-id:%I64X, daemon-type:%d, daemon-id:%d, count:%I64d
+cmd=112 rva=0x10300 fmts=hqqqqqicc
+   log [arena-lobby], cannot publish recruit arena dungeon member; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot publish recruit arena dungeon member; create task failed, session:0x%I64x
+cmd=115 rva=0x104b0 fmts=hqqqqqiccQ
+   log [arena-lobby], cannot cancel recruit arena dungeon member; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot cancel recruit arena dungeon member; create task failed, session:0x%I64x
+cmd=119 rva=0x10650 fmts=hiqqqqqCq;
+   log [arena-lobby], HandleArenaLobbyArenaLobbyReserveRecruitMemberToArenaOk; decompose failed, session:0x%I64x
+   log [arena-lobby], HandleArenaLobbyArenaLobbyReserveRecruitMemberToArenaOk; repeat decompose failed, session:0x%I64x
+   log [arena-lobby], cannot reserve recruit arena dungeon member ok; create task failed, session:0x%I64x
+cmd=120 rva=0x10a20 fmts=hiqqqqCq;
+   log [arena-lobby], HandleArenaLobbyArenaLobbyReserveRecruitMemberToArenaFail; decompose failed, session:0x%I64x
+   log [arena-lobby], HandleArenaLobbyArenaLobbyReserveRecruitMemberToArenaFail; repeat decompose failed, session:0x%I64x
+   log [arena-lobby], cannot reserve recruit arena dungeon member fail; create task failed, session:0x%I64x
+cmd=121 rva=0x10df0 fmts=
+   log [arena-lobby], fail spectate game; decompose failed, session:0x%I64x
+   log [arena-lobby], fail spectate game; target name is null, session:0x%I64x
+   log [arena-lobby], fail spectate game; create task failed, session:0x%I64x
+cmd=125 rva=0x110e0 fmts=
+   log [arena-lobby], HandleArenaLobbyArenaLobbyReserveSpectatorToArenaOk; decompose failed, session:0x%I64x
+   log [arena-lobby], spectator room reserve ok received; decompose room failed, session:0x%I64x
+   log [arena-lobby], spectator room reserve ok received, arena-id:%d, room-id:%I64d, room-otp:0x%I64x, reserve-key:0x%I64x, target-name:%s, target-reservekey
+cmd=126 rva=0x11300 fmts=
+   log [arena-lobby], HandleArenaLobbyArenaLobbyReserveSpectatorToArenaFail; decompose failed, session:0x%I64x
+   log [arena-lobby], spectator room reserve fail received; decompose room failed, session:0x%I64x
+   log [arena-lobby], spectator room reserve fail received, arena-id:%d, room-id:%I64d, room-otp:0x%I64x, reserve-key:0x%I64x, target-name:%s, target-reservekey, fail-reason:%d
+cmd=127 rva=0x115a0 fmts=hqqqqQcc,hEqqqQc
+   log [arena-lobby], HandleArenaLobbyArenaLobbyListSpectateGameReq; decompose failed, session:0x%I64x
+   log [arena-lobby], HandleArenaLobbyArenaLobbyListSpectateGameReq; request info is null, session:0x%I64x, pcId:0x%I64x, pcDbId:0x%I64x
+   log [arena-lobby], HandleArenaLobbyArenaLobbyListSpectateGameReq; not 1vs1, session:0x%I64x
+cmd=130 rva=0x118d0 fmts=hqqqhiQ
+   log [arena-lobby], cannot move to arena; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot move to arena; create task failed, session:0x%I64x
+cmd=133 rva=0x11ac0 fmts=
+   log [arena-lobby], cannot find arena session; decompose failed, session:0x%I64x
+   log [arena-lobby], cannot find arena session; create task failed, session:0x%I64x
