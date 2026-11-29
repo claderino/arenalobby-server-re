@@ -38,6 +38,10 @@ retrieve waiting number failed; cannot find room, pc-arena-lobby-id:0x1, pcDbId:
 cancel matching failed; cannot find room, pc-arena-lobby-id:0x1, pcDbId:0x2, cancel-reason:5
 ```
 
-Varying `pcDbId` (0x1/0x2/0x20000/0x20100) still misses the room, so the room
-key includes additional fields not recovered from the synthesized request.
+Varying `pcDbId` (0x1/0x2/0x20000/0x20100) still misses the room. The lookup is
+`RoomManager::readyToMatch` (`sub_36D40`); at RVA `0x36DC8` a `je` after a NULL
+room-pointer test jumps to the `0x572` failure log. Simply NOPing that jump
+leaves `rsi=NULL` and the next success-path instruction dereferences it, so the
+patch alone cannot produce a valid match; the room key (created with
+`attr:0, mode:0, band:0`) is not reproduced by any synthesized request field.
 The success-side matchResult broadcast is therefore still not captured.
