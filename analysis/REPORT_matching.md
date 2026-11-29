@@ -114,7 +114,17 @@ formats alone. The GameDaemon sender `sub_86A50` takes an ArenaLobby channel
 object pointer as its first argument (`analysis/gamed_sender_sig.py`), so it
 cannot be invoked standalone without reconstructing that object and its live
 session; no native create-room packet could be emitted from the private game
-peer. A broader search of the sibling GameDaemon
+peer.
+
+## Best-effort implementation (explicitly UNVERIFIED)
+
+`ArenaLobby/src/Arena/MatchQueueState.{h,cpp}` now implements queue membership
+(`add`/`remove`/`position`) and a rating-band `tryMatch` pairer, wired into the
+ready/cancel/waiting-number handlers and the duel-1vs1 tick. A best-effort
+matchResult broadcast (`BroadcastMatchResult`, cmd 9) is emitted on a match.
+None of these success replies were captured; the guessed wire format is marked
+UNVERIFIED in the source. They are only reachable when a room actually holds
+the requesting member, so all verified no-room failure replies are unchanged. A broader search of the sibling GameDaemon
 decompilation found the receiving handler
 `HandleArenaLobbyArenaCreateRoomNotify` (`analysis/search_gamed_formats.py`,
 `arena_notify_format.py`), but its body contains no literal wire format either

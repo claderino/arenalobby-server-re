@@ -1,6 +1,7 @@
 ﻿// ArenaLobby reconstruction - process entry, daemon life cycle, listen ports and matching timers.
 // File/line/tag/format strings are kept from the original so the logs remain comparable.
 #include "ArenaConfig.h"
+#include "MatchQueueState.h"
 #include "RoomState.h"
 #include "StartupData.h"
 #include "../BloodLib/BloodLib.h"
@@ -32,8 +33,23 @@ namespace {
 
 ArenaConfig* g_config = NULL;
 RoomState g_rooms;
+MatchQueueState g_queue;
 // Arena-daemon peers (hello daemon-type 1) receive room-create broadcasts.
 std::vector<blood::Session*> g_arenaPeers;
+
+// UNVERIFIED best-effort matchResult broadcast: no success packet was captured.
+// Format guess: [u16 size][u16 cmd=9][u64 pcDbIdA][u64 pcDbIdB][u32 ratingA][u32 ratingB].
+void BroadcastMatchResult(const MatchPair& m) {
+    u8 body[20];
+    memset(body, 0, sizeof(body));
+    body[0] = 0x09; body[1] = 0x00;
+    memcpy(body + 2, &m.pcDbIdA, 8);
+    memcpy(body + 10, &m.pcDbIdB, 8);
+    memcpy(body + 18, &m.ratingA, 2);
+    for (blood::Session* s : g_arenaPeers) {
+        if (s) blood::Session::SendRawFields(s, body, sizeof(body));
+    }
+}
 
 void BroadcastRoomCreated(u32 arenaId) {
     // Captured from the patched oracle on a live arena peer:
@@ -204,6 +220,38 @@ public:
                 memcpy(&q1, base + 12, 8);
                 memcpy(&q2, base + 20, 8);
                 if (total >= 38) memcpy(&q3, base + 30, 8);
+                // UNVERIFIED best-effort success path: only taken when a room
+                // actually contains the requesting member, so the verified
+                // no-room failure replies above are unaffected.
+                if ((cmd == 56 || cmd == 72 || cmd == 88 || cmd == 91) && q0 == 1) {
+                    u64 aid = g_config ? static_cast<u64>(g_config->ArenaLobbyId()) : 1;
+                    if (g_rooms.findByMember(aid, q1)) {
+                        bool handled = true;
+                        u16 code = 0;
+                        if (cmd == 56) {
+                            g_queue.add(aid, q1, static_cast<u32>(q2));
+                            LOGX(1, L"Room.cpp", 996,
+                                 L"[room], ready to match success, room-id:%I64d, pcDbId:0x%I64x",
+                                 g_rooms.findByMember(aid, q1)->id, q1);
+                        } else if (cmd == 72 || cmd == 91) {
+                            g_queue.remove(aid, q1);
+                        } else if (cmd == 88) {
+                            code = g_queue.position(aid, q1);
+                        } else handled = false;
+                        if (handled) {
+                            u8 reply[30];
+                            u16 replyCmd = static_cast<u16>(cmd + 2);
+                            memcpy(reply, &replyCmd, 2);
+                            memcpy(reply + 2, &q1, 8);
+                            memcpy(reply + 10, &q2, 8);
+                            int len = 18;
+                            if (cmd == 88 || cmd == 91) { memcpy(reply + 18, &q3, 8); len = 26; }
+                            memcpy(reply + len, &code, 2);
+                            blood::Session::SendRawFields(s, reply, len + 2);
+                            return true;
+                        }
+                    }
+                }
                 if (q0 == 1 || q0 == 2) {
                     int result = 0;
                     switch (cmd) {
@@ -354,10 +402,17 @@ public:
     void HandleEvent() override {
         int elapsed = 0;
         switch (kind_) {
-        case Duel1v1:
+        case Duel1v1: {
+            int matched = 0;
+            MatchPair pair;
+            if (g_queue.tryMatch(pair)) {
+                matched = 1;  // UNVERIFIED: success broadcast format not captured
+                BroadcastMatchResult(pair);
+            }
             LOGX(1, L"DuelMatchingQueue.cpp", 846,
-                 L"[match], run duel rating match queue(1vs1), matched:0, elapsed:%dms", elapsed);
+                 L"[match], run duel rating match queue(1vs1), matched:%d, elapsed:%dms", matched, elapsed);
             break;
+        }
         case Duel3v3:
             LOGX(1, L"DuelMatchingQueue.cpp", 989,
                  L"[match], run duel rating match queue(3vs3), matched:0, elapsed:%dms", elapsed);

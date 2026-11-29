@@ -89,10 +89,12 @@ For tests, copy the release somewhere private and rewrite the ports (see
   matching-queue heartbeat, full game/arena daemon hello registration
   (`tests/verify_hello_types.py`, 4/4 byte-identical), and the eight verified
   matchmaking request/reply transitions (`tests/verify_match_replies.py`, 9/9).
-  The *success* paths of the matchmaking state machines (queue membership with
-  live rooms, arena reservation and match-result broadcasts) were located in
-  the decompilation but are not yet implemented; `analysis/REPORT_handlers.md`
-  and `analysis/REPORT_matching.md` document them for follow-up work.
+  The captured room-create broadcast is implemented byte-identically.
+  Queue membership, pairing and a matchResult broadcast are implemented as an
+  explicitly **UNVERIFIED best-effort** (`MatchQueueState`), reachable only
+  when a room holds the requesting member. No populated-room packet was
+  captured, so those success replies are not byte-verified;
+  `analysis/REPORT_matching.md` documents the boundary.
 * `D:\service` was read-only throughout; no production process, port or DB was
   modified. No DB credentials are stored in this repository (the original
   ArenaLobby does not use ODBC at all — zero DB records in its logs).
