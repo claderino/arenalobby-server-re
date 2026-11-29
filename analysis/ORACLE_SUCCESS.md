@@ -45,3 +45,11 @@ leaves `rsi=NULL` and the next success-path instruction dereferences it, so the
 patch alone cannot produce a valid match; the room key (created with
 `attr:0, mode:0, band:0`) is not reproduced by any synthesized request field.
 The success-side matchResult broadcast is therefore still not captured.
+
+A final attempt injected a zeroed fake room object via `VirtualAllocEx` and
+patched all five room-key branches plus the member-presence jump
+(`tests/patch_room_pointer.py`). The `cannot find room` log disappeared and no
+failure reply was sent, but the daemon then crashed while dereferencing the
+synthetic room object; no matchResult broadcast was emitted. Deeper patching
+would require reconstructing the full in-memory `Room`/`RoomMember` layout,
+which is outside what can be inferred from the available oracle logs.
