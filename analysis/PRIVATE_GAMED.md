@@ -29,3 +29,7 @@ directory. Production PIDs/ports were never modified.
 A game daemon (or recorded client flow) that actually sends the ArenaLobby
 hello and room-create/match request packets on a private port. The private
 ports and proxy are already in place in `tests/gamed_run` / `tests/proxy_arena.py`.
+A read-only scan of the live production ArenaLobby process (`tests/scan_prod_rooms.py`)
+found no real Room objects in its heap; the only pattern matches were false
+positives in system DLL mappings, and the production logs show only idle
+`matched:0` queue ticks — there is currently no room or match traffic to capture.
