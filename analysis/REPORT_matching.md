@@ -57,10 +57,20 @@ answers with `09 00 02 00 01 00 00 00 XX`, where `XX` is the channel index
 `tests/verify_hello_types.py` (4/4 PASS), so fake room/arena peers can now
 register on the internal port before sending match requests.
 
+## CreateRoom failure path (implemented)
+
+`cmd 21` uses the decomposed format `hqqQcQQCCoqqqqhQQiiccccccsqqbCQi;;;`.
+With no live room data the original rejects the request and logs
+`ArenaLobbySessionHandler.cpp,988 ...cannot create room; invalid attraction, session:..., requesterPcDbId:..., attraction:0`
+without sending a reply. That observable behaviour is implemented in our
+daemon and matches the original's log line.
+
 ## Not yet implemented
 
 Successful-path queue membership, rating-band movement, arena reservation and
 match-result broadcasts are large state machines spanning
 `sub_1FB00`..`sub_289E0` and the `RoomTask`/`ArenaMatchingQueue` classes. They
-require a live room state (created by a real game server) to reach; only their
-formats, peer registration and heartbeat are reproduced here.
+require a live room state created by a real game server; single-byte fuzzing of
+the 163-byte create-room request (`tests/fuzz_create_fields.py`) did not yield
+an accepted room, so those transitions remain documented rather than
+reimplemented.

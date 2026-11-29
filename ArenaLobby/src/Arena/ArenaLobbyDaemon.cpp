@@ -152,6 +152,15 @@ public:
                 blood::Session::SendRawFields(s, ok + 2, sizeof(ok) - 2);
                 return true;
             }
+            if (cmd == 21) {
+                // CreateRoom: with no room data the original rejects the attraction.
+                u64 requester = 0;
+                if (total >= 20) memcpy(&requester, base + 12, 8);
+                LOGX(0, L"ArenaLobbySessionHandler.cpp", 988,
+                     L"[arena-lobby], cannot create room; invalid attraction, session:0x%I64X, requesterPcDbId:0x%I64X, attraction:%d",
+                     (u64)s->id, requester, 0);
+                return true;
+            }
             // Matchmaking requests are dispatched to RoomTask jobs. With no room/queue
             // state the original answers with a compact failure packet: echo the two
             // (or three) ids from the request and a command-specific result code.
