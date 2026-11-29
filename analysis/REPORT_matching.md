@@ -77,5 +77,9 @@ an accepted room. A further attempt enabling the arena with `cmd 20`
 `set arena state` diagnostic and no accepted room (`tests/probe_set_arena_state.py`).
 The decomposed `PacketDecoder` object at `DAT_491fa0` uses a vtable and the
 format literal `hqqQcQQCCoqqqqhQQiiccccccsqqbCQi;;;`; Ghidra's six output
-slots could not be mapped unambiguously to `attraction`/`gameMode`, so those
-transitions remain documented rather than reimplemented.
+slots could not be mapped unambiguously to `attraction`/`gameMode`: an attempt
+to replay the format through the framework's own `DecomposeFormatV`
+(`analysis/probe_decoder.cpp`) crashes before printing, and the widths of the
+first six fields (`h`,`q`,`q`,`Q`,`c`,`Q`) do not line up with the six decompiler
+output variables (mixed 1/5/8-byte slots). Those transitions therefore remain
+documented rather than reimplemented.
