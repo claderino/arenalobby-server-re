@@ -59,3 +59,7 @@ reliably in two runs (`0x30cd670`, `0x291d670`), and reading that object
 confirmed `id=1` at `+8` and `team-count=0` at `+0x60` (the patched path
 creates a room with no members). The hook/injection sequence is not stable
 enough across restarts to drive a match request through a populated room.
+A precise fuzz of all three repeat-block counts and all six scalar slots
+(`tests/fuzz_team_precise.py`) left `team-count=0` in the live room for every
+non-crashing packet, confirming the member/team fields are not reachable from
+the recovered format layout.
