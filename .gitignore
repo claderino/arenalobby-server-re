@@ -15,3 +15,6 @@ analysis/__pycache__/
 *.tmp
 *.bak-*
 tests/gamed_run/
+tests/room_storage.txt
+tests/room_ptr.txt
+tests/hook_info.txt
