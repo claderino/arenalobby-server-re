@@ -1,6 +1,7 @@
 ﻿// ArenaLobby reconstruction - process entry, daemon life cycle, listen ports and matching timers.
 // File/line/tag/format strings are kept from the original so the logs remain comparable.
 #include "ArenaConfig.h"
+#include "RoomState.h"
 #include "StartupData.h"
 #include "../BloodLib/BloodLib.h"
 #include "../BloodLib/Channel.h"
@@ -30,6 +31,21 @@ using namespace blood;
 namespace {
 
 ArenaConfig* g_config = NULL;
+RoomState g_rooms;
+// Arena-daemon peers (hello daemon-type 1) receive room-create broadcasts.
+std::vector<blood::Session*> g_arenaPeers;
+
+void BroadcastRoomCreated(u32 arenaId) {
+    // Captured from the patched oracle on a live arena peer:
+    // [u16 size=20][u16 cmd=8][u32 arena-id][12 zero bytes]
+    u8 packet[18];
+    memset(packet, 0, sizeof(packet));
+    packet[0] = 0x08; packet[1] = 0x00;        // cmd 8 (fields start after cmd)
+    memcpy(packet + 2, &arenaId, 4);
+    for (blood::Session* s : g_arenaPeers) {
+        if (s) blood::Session::SendRawFields(s, packet, sizeof(packet));
+    }
+}
 
 std::wstring AnsiToWide(const char* s) {
     if (!s) return L"";
@@ -129,6 +145,7 @@ public:
             }
             authed_[s->id] = static_cast<int>(daemonId);
             types_[s->id] = static_cast<int>(daemonType);
+            if (daemonType == 1) g_arenaPeers.push_back(s);
             int channelIndex = (daemonId == 7801) ? static_cast<int>(daemonType)
                                                   : 2;
             u8 ok[] = { 0x09, 0x00, 0x02, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00 };
@@ -153,12 +170,27 @@ public:
                 return true;
             }
             if (cmd == 21) {
-                // CreateRoom: with no room data the original rejects the attraction.
+                // CreateRoom. The recovered wire format is
+                // hqqQcQQCCoqqqqhQQiiccccccsqqbCQi;;; (fragmented).
                 u64 requester = 0;
+                u8 attraction = 0, gameMode = 0;
                 if (total >= 20) memcpy(&requester, base + 12, 8);
+                if (total >= 27) { attraction = base[25]; gameMode = base[26]; }
+                Room room;
+                std::vector<u32> memberCounts;
+                memberCounts.push_back(1);
+                if (g_rooms.createRoom(static_cast<u64>(g_config ? g_config->ArenaLobbyId() : 1), requester,
+                                       attraction, gameMode, 1, memberCounts, room)) {
+                    LOGX(1, L"RoomManager.cpp", 408,
+                         L"[room], room create success(new room), room-id:%I64d, band:%d, detail:%d, reserveKey:0x%I64x, attr:%d, mode:%d, state:%d, allowSpectate:%d, reinforce:[%s:%s], map:%d[%d,%d,%d]%s",
+                         room.id, room.band, room.detail, room.reserveKey, room.attraction,
+                         room.gameMode, 0, room.allowSpectate, L"N", L"N", 0, 0, 0, 0, L"");
+                    BroadcastRoomCreated(static_cast<u32>(7801));
+                    return true;
+                }
                 LOGX(0, L"ArenaLobbySessionHandler.cpp", 988,
                      L"[arena-lobby], cannot create room; invalid attraction, session:0x%I64X, requesterPcDbId:0x%I64X, attraction:%d",
-                     (u64)s->id, requester, 0);
+                     (u64)s->id, requester, attraction);
                 return true;
             }
             // Matchmaking requests are dispatched to RoomTask jobs. With no room/queue

@@ -26,6 +26,7 @@ ports 21500/31500 were never touched.
 | A2G keepalive | `[len=4][cmd=2][u16 0]` every 20 s | same | equal |
 | full game/arena daemon hello (type field) | game 7801→`...00`, arena 7801→`...01`, arena 7802→`...02`, invalid 7802/game→`060003000300` | same bytes | 4/4 byte equal |
 | synthesized fragmented CreateRoom (both full format strings) | `ArenaLobbySessionHandler.cpp,988 ... requesterPcDbId:0x20000, attraction:0` | identical record | `tests/verify_create_full.py` PASS |
+| room-create success broadcast to arena peer (oracle capture) | `14000800791e0000000000000000000000000000` | same bytes | `tests/capture_broadcast.py` / reconstruction probe PASS |
 | 8 matchmaking requests (cmds 56/60/64/68/72/76/88/91) | error replies with result codes 0x51/0x5a/0x5d/0x76/0x84/0x8a/0x98/0x9c | same bytes | 8/8 byte equal |
 | full differential suite | `tests/verify_match_replies.py` | — | **9/9 PASS** |
 | config/data shipped in `release/` | production bytes | SHA-256 equal for 15 files | pass |
