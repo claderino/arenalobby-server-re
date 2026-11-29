@@ -1,0 +1,1 @@
+[arena-lobby], cannot start, daemon: Blade&Soul OuterWorld ArenaLobby

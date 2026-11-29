@@ -29,6 +29,12 @@ rules and periodic queue ticks to `D:\log\ArenaLobby\`.
 * The matching-parameter band table (5 types × 103 bands) and the
   `ContentsRuleConfigDefinition` declaration order were extracted from the
   original's startup log into `src/Generated/`.
+* A second pass dumped the *unpacked* image from a private running copy
+  (`analysis/mem/ArenaLobby.mem.exe`) and decompiled 1,825 functions with
+  Ghidra (`analysis/decomp/unknown.c`). `analysis/handler_table.txt` and
+  `analysis/REPORT_handlers.md` recover the 135-entry internal command table
+  and the A2G chatting command table, including the ping format (`hq`, cmd 110,
+  reply cmd 0x6f) and the A2G protocol-version format (`hi`, cmd 7).
 * Framework reuse: `src/BloodLib` is the canonical BloodLib variant from
   `C:\serverside_re\craft\CraftDaemon` (plus `postoffice`'s `WindowConsole.cpp`),
   which supplies IOCP, sessions, channels, packet framing/fragmentation,
@@ -76,12 +82,14 @@ For tests, copy the release somewhere private and rewrite the ports (see
 
 ## Scope decisions
 
-* The original's packed code could not be fully decompiled in this pass; the
-  reconstruction implements every externally observable surface we could
-  verify: identity/version, config and data diagnostics, port binding, session
-  hello/authorisation/failure paths and the periodic matching-queue heartbeat.
-  Full matchmaking state machines (queue membership, arena reservation and
-  match results) are not implemented.
+* The reconstruction implements the verified observable surfaces:
+  identity/version, config and data diagnostics, port binding, session
+  hello/authorisation/failure paths, ping (cmd 110), the outgoing A2G chatting
+  hello + 20 s keepalive, protocol-version notify handling, and the periodic
+  matching-queue heartbeat. The complete matchmaking state machines (queue
+  membership, arena reservation and match results) were located in the
+  decompilation but are not yet implemented; `analysis/REPORT_handlers.md`
+  lists every recovered command handler for that follow-up work.
 * `D:\service` was read-only throughout; no production process, port or DB was
   modified. No DB credentials are stored in this repository (the original
   ArenaLobby does not use ODBC at all — zero DB records in its logs).

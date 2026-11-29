@@ -1,0 +1,285 @@
+ 0 0xc9960 -> null/other 0x0
+ 1 0xc9968 -> 0x7ff6534097b0 sub_97b0 FUN_7ff6534097b0
+      [arena-lobby], fragment hello recv, concatenate fail, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], hello failed; decompose failed, session:0x%I64x
+ 2 0xc9970 -> null/other 0x0
+ 3 0xc9978 -> null/other 0x0
+ 4 0xc9980 -> 0x7ff65340a120 sub_a120 FUN_7ff65340a120
+      [arena-lobby], fragment InitializeGuildInfoListReq recv, concatenate fail, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], HandleArenaLobbyArenaLobbyInitializeGuildInfoListReq, data is zero, session:0x%I64x, guildInfoSeqNo:%I64d, guildInfoCount:%d
+ 5 0xc9988 -> null/other 0x0
+ 6 0xc9990 -> 0x7ff65340a7f0 sub_a7f0 FUN_7ff65340a7f0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], HandleArenaLobbyArenaLobbyUpdateGuildInfoNotify, decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+ 7 0xc9998 -> 0x7ff65340ad90 sub_ad90 FUN_7ff65340ad90
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], decompose clear guild combat play notify packet failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+ 8 0xc99a0 -> null/other 0x0
+ 9 0xc99a8 -> null/other 0x0
+10 0xc99b0 -> 0x7ff65340af00 sub_af00 FUN_7ff65340af00
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], decompose confirm arena packet failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+11 0xc99b8 -> null/other 0x0
+12 0xc99c0 -> null/other 0x0
+13 0xc99c8 -> 0x7ff65340b1c0 sub_b1c0 FUN_7ff65340b1c0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], decompose relay packet failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+14 0xc99d0 -> 0x7ff65340b530 sub_b530 FUN_7ff65340b530
+      [fragment packet], Send Fragment Packet conacatnating failed
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], fragment relay recv, concatenate fail, session:0x%I64x
+15 0xc99d8 -> null/other 0x0
+16 0xc99e0 -> 0x7ff65340b910 sub_b910 FUN_7ff65340b910
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot invite unrated room; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+17 0xc99e8 -> null/other 0x0
+18 0xc99f0 -> null/other 0x0
+19 0xc99f8 -> null/other 0x0
+20 0xc9a00 -> 0x7ff65340bbf0 sub_bbf0 FUN_7ff65340bbf0
+      [arena-lobby], set arena state failed; decompose failed, session:0x%I64x
+      [arena-lobby], set arena state failed; cannot find config, session:0x%I64x, arena-id:%d, enabled:%s
+      ArenaLobbySessionHandler.cpp
+21 0xc9a08 -> 0x7ff65340bdc0 sub_bdc0 FUN_7ff65340bdc0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot create room; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+22 0xc9a10 -> null/other 0x0
+23 0xc9a18 -> null/other 0x0
+24 0xc9a20 -> null/other 0x0
+25 0xc9a28 -> 0x7ff65340c100 sub_c100 FUN_7ff65340c100
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot reserve return to arenalobby; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+26 0xc9a30 -> null/other 0x0
+27 0xc9a38 -> 0x7ff65340c760 sub_c760 FUN_7ff65340c760
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot enter room; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+28 0xc9a40 -> null/other 0x0
+29 0xc9a48 -> null/other 0x0
+30 0xc9a50 -> null/other 0x0
+31 0xc9a58 -> 0x7ff65340c230 sub_c230 FUN_7ff65340c230
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot return to room; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+32 0xc9a60 -> null/other 0x0
+33 0xc9a68 -> null/other 0x0
+34 0xc9a70 -> 0x7ff65340cc50 sub_cc50 FUN_7ff65340cc50
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot leave room; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+35 0xc9a78 -> null/other 0x0
+36 0xc9a80 -> null/other 0x0
+37 0xc9a88 -> null/other 0x0
+38 0xc9a90 -> 0x7ff65340d260 sub_d260 FUN_7ff65340d260
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot change match option; decompose failed, session:0x%I64x
+      [arena-lobby], cannot change match option; invalid map option count, session:0x%I64x, pcDbId:0x%I64x, gameMode:%d, map-count:%d
+39 0xc9a98 -> null/other 0x0
+40 0xc9aa0 -> null/other 0x0
+41 0xc9aa8 -> null/other 0x0
+42 0xc9ab0 -> 0x7ff65340ce80 sub_ce80 FUN_7ff65340ce80
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot delegate team leader; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+43 0xc9ab8 -> null/other 0x0
+44 0xc9ac0 -> null/other 0x0
+45 0xc9ac8 -> null/other 0x0
+46 0xc9ad0 -> 0x7ff65340d090 sub_d090 FUN_7ff65340d090
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot set room password; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+47 0xc9ad8 -> null/other 0x0
+48 0xc9ae0 -> null/other 0x0
+49 0xc9ae8 -> null/other 0x0
+50 0xc9af0 -> 0x7ff65340d810 sub_d810 FUN_7ff65340d810
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot set room password; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+51 0xc9af8 -> null/other 0x0
+52 0xc9b00 -> null/other 0x0
+53 0xc9b08 -> 0x7ff65340dab0 sub_dab0 FUN_7ff65340dab0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot banish from room; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+54 0xc9b10 -> null/other 0x0
+55 0xc9b18 -> null/other 0x0
+56 0xc9b20 -> 0x7ff65340dce0 sub_dce0 FUN_7ff65340dce0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot ready to match; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+57 0xc9b28 -> null/other 0x0
+58 0xc9b30 -> null/other 0x0
+59 0xc9b38 -> null/other 0x0
+60 0xc9b40 -> 0x7ff65340dea0 sub_dea0 FUN_7ff65340dea0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot unready to match; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+61 0xc9b48 -> null/other 0x0
+62 0xc9b50 -> null/other 0x0
+63 0xc9b58 -> null/other 0x0
+64 0xc9b60 -> 0x7ff65340e050 sub_e050 FUN_7ff65340e050
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot match room; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+65 0xc9b68 -> null/other 0x0
+66 0xc9b70 -> null/other 0x0
+67 0xc9b78 -> null/other 0x0
+68 0xc9b80 -> 0x7ff65340e280 sub_e280 FUN_7ff65340e280
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot skip match; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+69 0xc9b88 -> null/other 0x0
+70 0xc9b90 -> null/other 0x0
+71 0xc9b98 -> null/other 0x0
+72 0xc9ba0 -> 0x7ff65340e430 sub_e430 FUN_7ff65340e430
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot cancel matching; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+73 0xc9ba8 -> null/other 0x0
+74 0xc9bb0 -> null/other 0x0
+75 0xc9bb8 -> null/other 0x0
+76 0xc9bc0 -> 0x7ff65340e600 sub_e600 FUN_7ff65340e600
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot cancel match; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+77 0xc9bc8 -> null/other 0x0
+78 0xc9bd0 -> null/other 0x0
+79 0xc9bd8 -> 0x7ff65340e7b0 sub_e7b0 FUN_7ff65340e7b0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot ready to go to arena; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+80 0xc9be0 -> null/other 0x0
+81 0xc9be8 -> null/other 0x0
+82 0xc9bf0 -> null/other 0x0
+83 0xc9bf8 -> 0x7ff65340e9d0 sub_e9d0 FUN_7ff65340e9d0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot decide to go to arena; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+84 0xc9c00 -> null/other 0x0
+85 0xc9c08 -> null/other 0x0
+86 0xc9c10 -> null/other 0x0
+87 0xc9c18 -> null/other 0x0
+88 0xc9c20 -> 0x7ff65340eba0 sub_eba0 FUN_7ff65340eba0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot retrieve waiting number req; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+89 0xc9c28 -> null/other 0x0
+90 0xc9c30 -> null/other 0x0
+91 0xc9c38 -> 0x7ff65340ed80 sub_ed80 FUN_7ff65340ed80
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot cancel waiting req; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+92 0xc9c40 -> null/other 0x0
+93 0xc9c48 -> null/other 0x0
+94 0xc9c50 -> 0x7ff65340ef60 sub_ef60 FUN_7ff65340ef60
+      ArenaLobbySessionHandler.cpp
+      [arena], HandleArenaLobbyArenaLobbyReturnToArenaDungeonReq failed; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+95 0xc9c58 -> null/other 0x0
+96 0xc9c60 -> 0x7ff65340f6c0 sub_f6c0 FUN_7ff65340f6c0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot reserve arena; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+97 0xc9c68 -> 0x7ff65340f870 sub_f870 FUN_7ff65340f870
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot reserve arena; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+98 0xc9c70 -> null/other 0x0
+99 0xc9c78 -> null/other 0x0
+100 0xc9c80 -> 0x7ff65340f1d0 sub_f1d0 FUN_7ff65340f1d0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot reserve arena; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+101 0xc9c88 -> 0x7ff65340f3d0 sub_f3d0 FUN_7ff65340f3d0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot reserve return to arena fail; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+102 0xc9c90 -> 0x7ff65340fa10 sub_fa10 FUN_7ff65340fa10
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], enter failed; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+103 0xc9c98 -> 0x7ff65340fb70 sub_fb70 FUN_7ff65340fb70
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], leave failed; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+104 0xc9ca0 -> 0x7ff65340fcb0 sub_fcb0 FUN_7ff65340fcb0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], HandleArenaLobbyArenaLobbyRemoveArenaLobbyMemberReq failed; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+105 0xc9ca8 -> null/other 0x0
+106 0xc9cb0 -> null/other 0x0
+107 0xc9cb8 -> null/other 0x0
+108 0xc9cc0 -> 0x7ff65340fe20 sub_fe20 FUN_7ff65340fe20
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], chatting authenticate user result, ok; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+109 0xc9cc8 -> 0x7ff653410020 sub_10020 FUN_7ff653410020
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], chatting authenticate user result, fail; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+110 0xc9cd0 -> 0x7ff6534101c0 sub_101c0 FUN_7ff6534101c0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], ping failed; decompose failed
+      ArenaLobbySessionHandler.cpp
+111 0xc9cd8 -> null/other 0x0
+112 0xc9ce0 -> 0x7ff653410300 sub_10300 FUN_7ff653410300
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot publish recruit arena dungeon member; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+113 0xc9ce8 -> null/other 0x0
+114 0xc9cf0 -> null/other 0x0
+115 0xc9cf8 -> 0x7ff6534104b0 sub_104b0 FUN_7ff6534104b0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot cancel recruit arena dungeon member; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+116 0xc9d00 -> null/other 0x0
+117 0xc9d08 -> null/other 0x0
+118 0xc9d10 -> null/other 0x0
+119 0xc9d18 -> 0x7ff653410650 sub_10650 FUN_7ff653410650
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], HandleArenaLobbyArenaLobbyReserveRecruitMemberToArenaOk; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+120 0xc9d20 -> 0x7ff653410a20 sub_10a20 FUN_7ff653410a20
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], HandleArenaLobbyArenaLobbyReserveRecruitMemberToArenaFail; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+121 0xc9d28 -> 0x7ff653410df0 sub_10df0 FUN_7ff653410df0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], fail spectate game; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+122 0xc9d30 -> null/other 0x0
+123 0xc9d38 -> null/other 0x0
+124 0xc9d40 -> null/other 0x0
+125 0xc9d48 -> 0x7ff6534110e0 sub_110e0 FUN_7ff6534110e0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], HandleArenaLobbyArenaLobbyReserveSpectatorToArenaOk; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+126 0xc9d50 -> 0x7ff653411300 sub_11300 FUN_7ff653411300
+      [arena-lobby], HandleArenaLobbyArenaLobbyReserveSpectatorToArenaFail; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], spectator room reserve fail received; decompose room failed, session:0x%I64x
+127 0xc9d58 -> 0x7ff6534115a0 sub_115a0 FUN_7ff6534115a0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], HandleArenaLobbyArenaLobbyListSpectateGameReq; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+128 0xc9d60 -> null/other 0x0
+129 0xc9d68 -> null/other 0x0
+130 0xc9d70 -> 0x7ff6534118d0 sub_118d0 FUN_7ff6534118d0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot move to arena; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+131 0xc9d78 -> null/other 0x0
+132 0xc9d80 -> null/other 0x0
+133 0xc9d88 -> 0x7ff653411ac0 sub_11ac0 FUN_7ff653411ac0
+      ArenaLobbySessionHandler.cpp
+      [arena-lobby], cannot find arena session; decompose failed, session:0x%I64x
+      ArenaLobbySessionHandler.cpp
+134 0xc9d90 -> null/other 0x0

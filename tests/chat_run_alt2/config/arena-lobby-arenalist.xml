@@ -1,0 +1,4 @@
+<arenalist>
+  <arena id='7801' max-pc='8000' service-enable='y' attraction='duel'/>
+  <arena id='7802' max-pc='8000' service-enable='y' attraction='dungeon'/>
+</arenalist>

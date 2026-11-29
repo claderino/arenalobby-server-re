@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><table release-module="ZoneData0" release-side="arenalobby" type="InterDungeonList" version="0.65">
+	<record alias="InterD_Dungeon_GangTaeGong_01" dungeon="Dungeon_GangTaeGong" id="1"/>
+	<record alias="InterD_Dungeon_GangTaeGong_02" dungeon="Dungeon_GangTaeGong" id="2"/>
+	<record alias="InterD_Dungeon_YoungjiRun_01" dungeon="Dungeon_YoungjiRun" id="3"/>
+	<record alias="InterD_Dungeon_YoungjiRun_02" dungeon="Dungeon_YoungjiRun" id="4"/>
+	<record alias="InterD_Dungeon_SkyPlayground_01" dungeon="Dungeon_SkyPlayground" id="5"/>
+	<record alias="InterD_Dungeon_SkyPlayground_02" dungeon="Dungeon_SkyPlayground" id="6"/>
+	<record alias="InterD_Dungeon_MusinTower_1_T_Event_01" dungeon="Dungeon_MusinTower_1_T_Event" id="7"/>
+	<record alias="InterD_Dungeon_MusinTower_1_T_Event_02" dungeon="Dungeon_MusinTower_1_T_Event" id="8"/>
+	<record alias="InterD_Ice_Shooting_01" dungeon="Dungeon_Ice_Shooting" id="9"/>
+	<record alias="InterD_Ice_Shooting_02" dungeon="Dungeon_Ice_Shooting" id="10"/>
+	<record alias="InterD_Dungeon_Whanmadan" dungeon="Dungeon_Whanmadan" id="18"/>
+	<record alias="InterD_Dungeon_BaekCheong_Sulokgoong" dungeon="Dungeon_BaekCheong_Sulokgoong" id="19"/>
+	<record alias="InterD_Dungeon_HaeMuJin" dungeon="Dungeon_HaeMuJin" id="20"/>
+	<record alias="InterD_Dungeon_Labyrinth" dungeon="Dungeon_Labyrinth" id="21"/>
+	<record alias="InterD_Dungeon_HuekUmmLim" dungeon="Dungeon_HuekUmmLim" id="22"/>
+	<record alias="InterD_Dungeon_DongHae_chungkak_B_mini_50lv_01" dungeon="Dungeon_DongHae_chungkak_B_mini_50lv" id="23"/>
+	<record alias="InterD_Dungeon_DongHae_chungkak_B_mini_50lv_02" dungeon="Dungeon_DongHae_chungkak_B_mini_50lv" id="24"/>
+	<record alias="InterD_Dungeon_DongHae_chungkak_B_mini_50lv_03" dungeon="Dungeon_DongHae_chungkak_B_mini_50lv" id="25"/>
+	<record alias="InterD_Dungeon_SulinDongGul" dungeon="Dungeon_SulinDongGul" id="26"/>
+	<record alias="InterD_Dungeon_GuiMunGuan_Nightmare" dungeon="Dungeon_GuiMunGuan_Nightmare" id="27"/>
+	<record alias="InterD_Dungeon_ChunMyungJiWii_01" dungeon="Dungeon_ChunMyungJiWii" id="28"/>
+	<record alias="InterD_Dungeon_ChunMyungJiWii_02" dungeon="Dungeon_ChunMyungJiWii" id="29"/>
+	<record alias="InterD_Dungeon_SnakeScalesVally" dungeon="Dungeon_SnakeScalesVally" id="30"/>
+	<record alias="InterD_Dungeon_HeukRyong_Epic6" dungeon="Dungeon_HeukRyong_Epic6" id="31"/>
+	<record alias="InterD_Cave_BaekChung_6" cave="Cave_BaekChung_6" id="33"/>
+	<record alias="InterD_Cave_BaekChung_5" cave="Cave_BaekChung_5" id="34"/>
+	<record alias="InterD_Cave_BaekChung_8" cave="Cave_BaekChung_8" id="35"/>
+	<record alias="InterD_Cave_BaekChung_2" cave="Cave_BaekChung_2" id="36"/>
+	<record alias="InterD_Dungeon_TakMaGul" dungeon="Dungeon_TakMaGul" id="37"/>
+	<record alias="InterD_Dungeon_LightningStorm" dungeon="Dungeon_LightningStorm" id="38"/>
+	<record alias="InterD_Dungeon_DongHae_chungkak_B" dungeon="Dungeon_DongHae_chungkak_B" id="39"/>
+	<record alias="InterD_Dungeon_DongHae_chungkak_A" dungeon="Dungeon_DongHae_chungkak_A" id="40"/>
+	<record alias="InterD_Dungeon_DokGuMiGul" dungeon="Dungeon_DokGuMiGul" id="41"/>
+	<record alias="InterD_Cave_SuWal_7" cave="Cave_SuWal_7" id="42"/>
+	<record alias="InterD_Cave_SuWal_16" cave="Cave_SuWal_16" id="43"/>
+	<record alias="InterD_Cave_SuWal_20" cave="Cave_SuWal_20" id="44"/>
+	<record alias="InterD_Dungeon_HeaSangMuDom" dungeon="Dungeon_HeaSangMuDom" id="45"/>
+	<record alias="InterD_Dungeon_LakeDg" dungeon="Dungeon_LakeDg" id="46"/>
+	<record alias="InterD_Dungeon_JunOBoMul" dungeon="Dungeon_JunOBoMul" id="47"/>
+	<record alias="InterD_Dungeon_ChungGakjiBu" dungeon="Dungeon_ChungGakjiBu" id="48"/>
+	<record alias="InterD_PartyBattle_DragonValley" id="49" party-battle-field="PartyBattle_DragonValley" use-guild-combat="y"/>
+</table>

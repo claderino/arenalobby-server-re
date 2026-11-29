@@ -1,0 +1,5 @@
+<daemonlist>
+  <daemon type='gamed' ip='127.0.0.1' id='7801'/>
+  <daemon type='arenad' ip='127.0.0.1' id='7801'/>
+  <daemon type='arenad' ip='127.0.0.1' id='7802'/>
+</daemonlist>

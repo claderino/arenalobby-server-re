@@ -141,6 +141,19 @@ public:
                 blood::Session::SendRawFields(s, ok + 2, sizeof(ok) - 2);
                 return true;
             }
+            if (cmd == 110) {
+                // Ping handler of sub_101C0: format "hq", reply cmd 0x6f with the same count.
+                u64 count = 0;
+                if (total >= 12) memcpy(&count, base + 4, 8);
+                LOGX(1, L"ArenaLobbySessionHandler.cpp", 2130,
+                     L"[arena-lobby], ping received, session-id:%I64X, daemon-type:%d, daemon-id:%d, count:%I64d",
+                     (u64)s->id, 0, authed_[s->id], count);
+                u8 reply[10];
+                reply[0] = 0x6f; reply[1] = 0x00;
+                memcpy(reply + 2, &count, 8);
+                blood::Session::SendRawFields(s, reply, sizeof(reply));
+                return true;
+            }
             if (cmd == 6) {
                 LOGX(0, L"ArenaLobbySessionHandler.cpp", 665,
                      L"[arena-lobby], HandleArenaLobbyArenaLobbyUpdateGuildInfoNotify, decompose failed, session:0x%I64X",
@@ -171,6 +184,72 @@ public:
 
 private:
     std::map<u64, int> authed_;
+};
+
+// -------------------------------------------------------------------------------------------------
+// Outgoing ChattingServer (A2G) channel. The original sends a hello
+// [u16 len=12][u16 cmd=1][u32 gamed-id=54][u32 server-id=20001] on connect and a
+// 20-second keepalive [u16 len=4][u16 cmd=2]. Its command table (DAT_4c9910)
+// accepts cmds 0..9 with bit 0x4000 masked off; cmd 7 is A2G_PROTOCOL_VERSION
+// with format "hi" (u16 cmd + u32 version).
+// -------------------------------------------------------------------------------------------------
+
+class ChattingChannelMgr : public blood::ChannelManager {
+public:
+    explicit ChattingChannelMgr(const ArenaConfig& cfg) : config_(cfg), session_(NULL) {}
+
+    bool OnConnect(blood::Session* s) override {
+        session_ = s;
+        LOGX(1, L"ChattingServerChannel.cpp", 121,
+             L"[chatting-channel], connected, Session(0x%I64X)", (u64)s->id);
+        LOGX(1, L"ChattingServerChannel.cpp", 230,
+             L"[chatting-channel], send server id, gamed-id:%d, server-id:%d",
+             54, 20001);
+        const u8 hello[] = { 0x01, 0x00, 0x36, 0x00, 0x00, 0x00, 0x21, 0x4e, 0x00, 0x00 };
+        blood::Session::SendRawFields(s, hello, sizeof(hello));
+        return true;
+    }
+
+    bool PacketHandler(blood::Session* s, blood::Packet* p) override {
+        if (!s || !p || !p->current || p->current->size < 8) return true;
+        u16 cmd = blood::Packet_GetCommand(p);
+        if (getenv("ARENA_RE_DEBUG"))
+            wprintf(L"[dbg] chat packet cmd=%d size=%d\n", (int)cmd, (int)p->current->size), fflush(stdout);
+        cmd &= 0xbfff;
+        if (cmd == 7) {
+            const u8* base = reinterpret_cast<const u8*>(&p->current->size);
+            u32 version = 0;
+            if (p->current->size >= 8) memcpy(&version, base + 4, 4);
+            LOGX(1, L"ChattingServerChannel.cpp", 196,
+                 L"[chatting-channel], HandleChattingGame_A2G_PROTOCOL_VERSIONNotify, protocolVersion :%d",
+                 (int)version);
+            ready_ = true;
+        }
+        return true;
+    }
+
+    void KeepAlive() {
+        if (!session_) return;
+        const u8 ping[] = { 0x02, 0x00, 0x00, 0x00 };
+        blood::Session::SendRawFields(session_, ping, sizeof(ping));
+    }
+    bool Ready() const { return ready_; }
+
+private:
+    const ArenaConfig& config_;
+    blood::Session* session_;
+    bool ready_ = false;
+};
+
+class ChattingKeepaliveTimer : public blood::Timer {
+public:
+    explicit ChattingKeepaliveTimer(ChattingChannelMgr* mgr) : mgr_(mgr) {}
+    void HandleEvent() override {
+        if (mgr_) mgr_->KeepAlive();
+        if (blood::TimerQueue* q = blood::DaemonTimers()) q->Add(20000, this);
+    }
+private:
+    ChattingChannelMgr* mgr_;
 };
 
 // -------------------------------------------------------------------------------------------------
@@ -262,7 +341,7 @@ public:
         if (config_.ChattingEnable()) {
             // Outgoing ChattingServer channel (port id 3): A2G protocol port.
             blood::Network* net = blood::Network::Instance();
-            ChattingMgr_ = new ArenaLobbyChannelMgr();
+            ChattingMgr_ = new ChattingChannelMgr(config_);
             if (net && net->OpenPort(3, 0, 2, ChattingMgr_, 64)) {
                 blood::Port* port = net->FindPort(3);
                 in_addr addr = {};
@@ -299,6 +378,8 @@ public:
             q->Add(1000, new MatchTimer(MatchTimer::Dungeon, 5000));
             q->Add(1000, new MatchTimer(MatchTimer::PartyRating, 3000));
             q->Add(1000, new MatchTimer(MatchTimer::PartyUnrated, 3000));
+            if (config_.ChattingEnable() && ChattingMgr_)
+                q->Add(20000, new ChattingKeepaliveTimer(ChattingMgr_));
         }
         LOGX(1, L"ArenaLobby.cpp", 612, L"[arena-lobby], start");
         return true;
@@ -318,7 +399,7 @@ private:
     ArenaConfig config_;
     ArenaLobbyChannelMgr* internalMgr_ = NULL;
     ArenaLobbyChannelMgr* manageMgr_ = NULL;
-    ArenaLobbyChannelMgr* ChattingMgr_ = NULL;
+    ChattingChannelMgr* ChattingMgr_ = NULL;
 };
 
 blood::Daemon* CreateDaemon() { return new ArenaLobbyDaemon(); }

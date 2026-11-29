@@ -1,0 +1,11 @@
+[dbg] wmain enter
+[dbg] daemon created
+[dbg] before DaemonMain
+[console], state:3
+[console], state:3
+[dbg] initLog conf=C:\serverside_re\arenalobby\tests\our_chat_run
+[dbg] config load OK root=C:\serverside_re\arenalobby\tests\our_chat_run\
+[dbg] initialize
+[dbg] initialize ok=1
+[dbg] onStart
+[dbg] chat packet cmd=7 size=8

@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config module='arena-lobby'>
+	<!-- ==== path ==== -->
+	<!-- [REQ] full root path -->
+	<option name='root-path' value='C:\serverside_re\arenalobby\tests\our_chat_run\'/> 
+	<!-- [REQ] full log path -->
+	<option name='log-path' value='C:\serverside_re\arenalobby\tests\our_chat_run\log\'/> 
+	<!-- [REQ] full data path -->
+	<option name='data-path' value='C:\serverside_re\arenalobby\tests\our_chat_run\data\'/> 
+	<!-- [REQ] full config path -->
+	<option name='config-path' value='C:\serverside_re\arenalobby\tests\our_chat_run\config\'/> 
+	<!-- ==== network configuration ==== -->
+	<!-- [OPT] daemon internal access port -->
+	<option name='internal-port' value='21600'/>
+	<!-- [OPT] daemon manage access port -->
+	<option name='manage-port' value='31600'/>
+	<!-- [OPT] alert log send address (ip:port) -->
+	<option name='alert-send-address' value='127.0.0.1:22102'/> 
+	<!-- ==== arena lobby configuration ==== -->
+	<!-- [OPT] arena lobby id -->
+	<option name='arena-lobby-id' value='1'/> 
+	<!-- ==== system configuration ==== -->
+	<!-- [OPT] 0 is system recommend -->
+	<option name='worker-thread' value='1'/>
+	<!-- [OPT] 0: no dump, 1: minimal dump, 2: full dump(default) -->
+	<option name='dump-type' value='0'/>
+	<!-- ==== chatting server configuration ==== -->
+	<!-- [OPT] ChattingServer가 GameDaemon의 접속을 받는 Port -->
+	<option name='chatting-server-port' value='10356'/>
+	<!-- [OPT] ChattingServer가 Client의 접속을 받는 Port -->
+	<option name='chatting-server-client-port' value='10341'/>
+	<!-- [OPT] GameDaemon이 접속할 chatting server address(10lan address) -->
+	<option name='chatting-server-address' value='127.0.0.1'/> 
+	<!-- [OPT] Client가 접속할 Chatting Server의 address(public address) -->
+	<option name='chatting-server-client-address' value='127.0.0.1'/>
+	<!-- [REQ] connect to chatting server or not -->
+	<option name='chatting-server-enable' value='yes'/>
+	<!-- [OPT] 인증 시 Client로 전송할 GameID -->
+	<option name='chatting-server-bns-game-id' value='54'/>
+	<!-- [OPT] Blowfish 암호화 Signature -->
+	<option name='chatting-server-signature' value='BNS-CHATTING-START'/>
+	<!-- [OPT] Blowfish 암호화 Key -->
+	<option name='chatting-server-keymaterial' value='0A1B2C3D4E5F6A7B8C9D0E1F3372011F'/>
+	
+	
+	<!-- ==== ping configuration ==== -->
+	<!-- [OPT] ping 사용 여부. default:yes -->
+	<option name='ping-enable' value='yes'/>
+	<!-- [OPT] 해당 시간 동안 ping패킷이 오지 않으면 로그를 남기고 옵션에 따라 접속 해제. default:(30sec) -->
+	<option name='max-ping-interval' value='30'/>
+	<!-- [OPT] 옵션에 설정된 시간동안 ping패킷이 오지 않았을 때 접속 해제 유무. default:yes -->
+	<option name='disconnect-when-ping-timeout' value='yes'/>
+	<!-- ==== matching configuration ==== -->
+	<!-- [OPT] max waiting queue count -->
+	<option name='max-waiting-queue-count' value='10000'/>
+	<!-- [OPT] max arena reserve sec for dungeon -->
+	<option name='max-arena-reserve-sec' value='70'/>
+	<!-- [OPT] max arena reserve sec for duel -->
+	<option name='max-duel-arena-reserve-sec' value='70'/>
+	<!-- [OPT] 이 시간이 지나야 matched상태에서 cancel할 수 있다. 단위(sec), default:30 -->
+	<option name='max-wait-for-cancel-match-sec' value='30'/>
+	<!-- [OPT] 아레나에서 접속이 끊어진 예약 세션을 유지하는 최대 시간. 단위(sec), default:360 -->
+	<option name='max-arena-disconnected-reserve-sec' value='420'/>
+	<!-- [OPT] max arena room. reload impossible. -->
+	<option name='max-arena-room' value='200000'/>
+	<!-- [OPT] max arena pc. reload impossible. -->
+	<option name='max-arena-pc' value='200000'/>
+	<!-- [OPT] 파티 전장, 점령전에서 매칭되길 원하는 멤버 수. N vs N이 된다. default:6(최소:2) -->
+	<option name='desire-member-count-party-battle-occupation-war' value='6'/>
+	<!-- [OPT] 파티 전장, 깃발뺏기에서 매칭되길 원하는 멤버 수. N vs N이 된다. default:6(최소:2) -->
+	<option name='desire-member-count-party-battle-capture-the-flag' value='6'/>
+	<!-- [OPT] 길드 전장, 매칭되길 원하는 멤버 수. N vs N이 된다. default:6(최소:1) -->
+	<option name='desire-member-count-guild-combat' value='6'/>
+	<!-- [OPT] 비무 ArenaLobby에서 매칭된 후 상대편 정보를 클라이언트로 전달할지 여부. default는 no -->
+	<option name='duel-provide-arenalobby-enemy-info' value='no'/>
+	<!-- [OPT] 파티 전장, ArenaLobby에서 매칭된 후 상대편 정보를 클라이언트로 전달할지 여부. default는 no -->
+	<option name='partybattle-provide-arenalobby-enemy-info' value='no'/>
+</config>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?><table release-module="AIData" release-side="arenalobby" type="difficulty-type" version="0.2">
+	<record alias="던전_6인" default="yes" id="1" is-pvp="yes" max-party-member-count="6"/>
+	<record alias="던전_4인" id="2" max-party-member-count="6"/>
+	<record alias="던전_2인" id="3" max-party-member-count="6"/>
+</table>

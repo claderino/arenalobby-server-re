@@ -21,6 +21,9 @@ ports 21500/31500 were never touched.
 | unauthorised / invalid command | logged, no reply | logged, no reply | equal |
 | authenticated cmd 4 (guild-info list) | `04000500` + line 598 | `04000500` + line 598 | byte equal |
 | authenticated cmd 6 / 7 | lines 665 / 721 + 162 | lines 665 / 721 + 162 | equal |
+| cmd 110 ping (`hq`, count=7) | `0c006f000700000000000000` + line 2130 | same bytes + line 2130 | byte equal |
+| outgoing A2G hello (chatting enabled) | `0c00010036000000214e0000` + lines 121/230 | same bytes + lines 121/230 | byte equal |
+| A2G keepalive | `[len=4][cmd=2][u16 0]` every 20 s | same | equal |
 | config/data shipped in `release/` | production bytes | SHA-256 equal for 15 files | pass |
 
 ## How to reproduce

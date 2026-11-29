@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?><table release-module="ZoneData0" release-side="arenalobby" type="guild-combat" version="0.1">
+	<record alias="GuildCombat_test" available-matching-weekly-time="GuildCombat_01" required-level="50" required-mastery-level="0" season-type="guild-combat"/>
+</table>

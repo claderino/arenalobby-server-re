@@ -1,0 +1,11 @@
+tid=25364 basepri=8
+tid=21376 basepri=8
+tid=7804 basepri=8
+tid=27236 basepri=8
+tid=15544 basepri=8
+tid=21680 basepri=8
+tid=26228 basepri=8
+tid=21556 basepri=8
+tid=12440 basepri=8
+tid=23016 basepri=9
+tid=20608 basepri=8
