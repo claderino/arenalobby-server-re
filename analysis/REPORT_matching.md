@@ -87,4 +87,8 @@ to replay the format through the framework's own `DecomposeFormatV`
 (`analysis/probe_decoder.cpp`) crashes before printing, and the widths of the
 first six fields (`h`,`q`,`q`,`Q`,`c`,`Q`) do not line up with the six decompiler
 output variables (mixed 1/5/8-byte slots). Those transitions therefore remain
-documented rather than reimplemented.
+documented rather than reimplemented. A final hypothesis test varied the high
+bytes of every synthesized scalar (`tests/probe_attraction_q.py`,
+`tests/probe_attraction_slot.py`): `requesterPcDbId` responded to the high byte
+of the first `q`, but `attraction` stayed 0 in every case, so no accepted
+room-create packet could be synthesized.
