@@ -60,7 +60,12 @@ register on the internal port before sending match requests.
 ## CreateRoom failure path (implemented)
 
 `cmd 21` uses the decomposed format `hqqQcQQCCoqqqqhQQiiccccccsqqbCQi;;;`.
-With no live room data the original rejects the request and logs
+It is a **fragmented** request: the wire packet is
+`[u16 size][u16 cmd=21][u32 flag=body_len][fields...]`; a plain packet without
+the flag word is misread by the fragment concatenater and rejected as a broken
+hello. The full peer hello also uses all fields of
+`hiiiQcihihiiCcCc;;Cqq;`, not just version/id (`tests/build_create_full.py`,
+`tests/verify_create_full.py`). With no live room data the original rejects the request and logs
 `ArenaLobbySessionHandler.cpp,988 ...cannot create room; invalid attraction, session:..., requesterPcDbId:..., attraction:0`
 without sending a reply. That observable behaviour is implemented in our
 daemon and matches the original's log line.
