@@ -110,7 +110,11 @@ room, so a populated-room match request remains unavailable. Instrumenting
 byte (`tests/fuzz_team_decoder.py`) still yielded `team-count=0` for every
 non-crashing packet; extending the fuzz across the entire 141-byte body did
 not change that, confirming the field cannot be derived from the recovered
-formats alone. A broader search of the sibling GameDaemon
+formats alone. The GameDaemon sender `sub_86A50` takes an ArenaLobby channel
+object pointer as its first argument (`analysis/gamed_sender_sig.py`), so it
+cannot be invoked standalone without reconstructing that object and its live
+session; no native create-room packet could be emitted from the private game
+peer. A broader search of the sibling GameDaemon
 decompilation found the receiving handler
 `HandleArenaLobbyArenaCreateRoomNotify` (`analysis/search_gamed_formats.py`,
 `arena_notify_format.py`), but its body contains no literal wire format either
