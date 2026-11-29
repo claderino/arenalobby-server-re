@@ -108,7 +108,8 @@ longer GameDaemon sender format (`tests/build_create_gamedfmt.py`,
 room, so a populated-room match request remains unavailable. Instrumenting
 `Room::CreateRoom`'s decoder (`tests/hook_teamcount.py`) and fuzzing each packet
 byte (`tests/fuzz_team_decoder.py`) still yielded `team-count=0` for every
-non-crashing packet, confirming the field cannot be derived from the recovered
+non-crashing packet; extending the fuzz across the entire 141-byte body did
+not change that, confirming the field cannot be derived from the recovered
 formats alone. A broader search of the sibling GameDaemon
 decompilation found the receiving handler
 `HandleArenaLobbyArenaCreateRoomNotify` (`analysis/search_gamed_formats.py`,

@@ -25,7 +25,7 @@ def send(body):
  s.close(); time.sleep(0.06)
 base=bytearray(build([1,1,1,1],[1,2,3,4,1,1,1,1,1,1,1,1])[4:])
 for val in (1,2):
-    for idx in range(min(len(base),60)):
+    for idx in range(len(base)):
         b=bytearray(base); b[idx]=val
         try: send(bytes(b))
         except Exception:
