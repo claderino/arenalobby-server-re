@@ -91,4 +91,9 @@ documented rather than reimplemented. A final hypothesis test varied the high
 bytes of every synthesized scalar (`tests/probe_attraction_q.py`,
 `tests/probe_attraction_slot.py`): `requesterPcDbId` responded to the high byte
 of the first `q`, but `attraction` stayed 0 in every case, so no accepted
-room-create packet could be synthesized.
+room-create packet could be synthesized. A direct search of
+`sub_1FB00`..`sub_289E0` in the decompilation found no `Session_SendFmt` calls
+or ASCII wire-format literals (`analysis/find_matchresult.py`,
+`formats_in_matching.py`, `dat_formats_matching.py`), so the matchResult
+payload is composed elsewhere and its bytes cannot be recovered from that
+function range alone.
