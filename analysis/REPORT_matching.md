@@ -102,7 +102,10 @@ function range alone. The GameDaemon receive handler
 peer captured the actual room-create broadcast
 `14000800791e0000000000000000000000000000` (size 20, cmd 8, u32 arena-id 7801,
 12 zero bytes); it is implemented in `ArenaLobbyDaemon.cpp` and produced
-byte-identically by the reconstruction. A broader search of the sibling GameDaemon
+byte-identically by the reconstruction. Synthesizing CreateRoom with the
+longer GameDaemon sender format (`tests/build_create_gamedfmt.py`,
+`tests/probe_create_gamedfmt.py`) still produced `team-count=0` in the live
+room, so a populated-room match request remains unavailable. A broader search of the sibling GameDaemon
 decompilation found the receiving handler
 `HandleArenaLobbyArenaCreateRoomNotify` (`analysis/search_gamed_formats.py`,
 `arena_notify_format.py`), but its body contains no literal wire format either
