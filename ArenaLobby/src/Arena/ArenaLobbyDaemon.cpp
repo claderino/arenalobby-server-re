@@ -125,6 +125,38 @@ public:
             blood::Session::SendRawFields(s, ok + 2, sizeof(ok) - 2);
             return true;
         }
+        if (authed_.find(s->id) != authed_.end()) {
+            if (cmd == 4) {
+                // ArenaLobbyInitializeGuildInfoListReq: [u64 seqNo][u32 count] -> cmd 4, u16 5.
+                u64 seqNo = 0;
+                int count = 0;
+                // The original composes this request with the same 6-byte fragment
+                // header as the hello (cmd + u32 flag), so the fields start at +8.
+                if (total >= 16) memcpy(&seqNo, base + 8, 8);
+                if (total >= 20) memcpy(&count, base + 16, 4);
+                LOGX(0, L"ArenaLobbySessionHandler.cpp", 598,
+                     L"[arena-lobby], HandleArenaLobbyArenaLobbyInitializeGuildInfoListReq, data is zero, session:0x%I64X, guildInfoSeqNo:%I64d, guildInfoCount:%d",
+                     (u64)s->id, seqNo, count);
+                const u8 ok[] = { 0x04, 0x00, 0x05, 0x00 };
+                blood::Session::SendRawFields(s, ok + 2, sizeof(ok) - 2);
+                return true;
+            }
+            if (cmd == 6) {
+                LOGX(0, L"ArenaLobbySessionHandler.cpp", 665,
+                     L"[arena-lobby], HandleArenaLobbyArenaLobbyUpdateGuildInfoNotify, decompose failed, session:0x%I64X",
+                     (u64)s->id);
+                return true;
+            }
+            if (cmd == 7) {
+                LOGX(0, L"ArenaLobbySessionHandler.cpp", 721,
+                     L"[arena-lobby], decompose clear guild combat play notify packet failed, session:0x%I64X",
+                     (u64)s->id);
+                LOGX(0, L"ArenaLobbySessionHandler.cpp", 162,
+                     L"[arena-lobby], packet process failed, session:0x%I64X, command:%d",
+                     (u64)s->id, (int)cmd);
+                return true;
+            }
+        }
         if (authed_.find(s->id) == authed_.end()) {
             LOGX(0, L"ArenaLobbySessionHandler.cpp", 170,
                  L"[arena-lobby], invalid packet; not authorized, session:0x%I64X, command:%d",

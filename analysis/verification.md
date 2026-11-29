@@ -19,6 +19,8 @@ ports 21500/31500 were never touched.
 | hello id 7801 | `090002000100000000` | `090002000100000000` | byte equal |
 | hello bad version / bad id | `060003000300` | `060003000300` | byte equal |
 | unauthorised / invalid command | logged, no reply | logged, no reply | equal |
+| authenticated cmd 4 (guild-info list) | `04000500` + line 598 | `04000500` + line 598 | byte equal |
+| authenticated cmd 6 / 7 | lines 665 / 721 + 162 | lines 665 / 721 + 162 | equal |
 | config/data shipped in `release/` | production bytes | SHA-256 equal for 15 files | pass |
 
 ## How to reproduce
