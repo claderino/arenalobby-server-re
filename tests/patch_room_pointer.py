@@ -26,11 +26,13 @@ snap = k32.CreateToolhelp32Snapshot(8, pid)
 me = ME(); me.dwSize = ctypes.sizeof(ME); k32.Module32FirstW(snap, ctypes.byref(me))
 base = ctypes.cast(me.modBaseAddr, ctypes.c_void_p).value
 h = k32.OpenProcess(0x0400|0x0010|0x0020|0x0008, False, pid)
-fake = k32.VirtualAllocEx(h, None, 0x1000, 0x1000|0x2000, 0x04)  # commit+reserve, RW
-print('pid', pid, 'base', hex(base), 'fake room', hex(fake))
+import os
+rp = r'C:\serverside_re\arenalobby\tests\room_ptr.txt'
+fake = int(open(rp).read().strip(), 16) if os.path.exists(rp) else 0
+if not fake:
+    sys.exit('no captured room pointer')
+print('pid', pid, 'base', hex(base), 'using real room', hex(fake))
 n = ctypes.c_size_t()
-zeros = bytes(0x1000)
-k32.WriteProcessMemory(h, ctypes.c_void_p(fake), zeros, 0x1000, ctypes.byref(n))
 # Bypass the four key-validation jumps that all lead to the failure log.
 for rva, count in ((0x36d8c, 6), (0x36d9b, 6), (0x36da7, 6), (0x36dbe, 2)):
     addr = base + rva

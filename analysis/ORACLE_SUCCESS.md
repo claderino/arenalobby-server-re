@@ -52,4 +52,4 @@ patched all five room-key branches plus the member-presence jump
 failure reply was sent, but the daemon then crashed while dereferencing the
 synthetic room object; no matchResult broadcast was emitted. Deeper patching
 would require reconstructing the full in-memory `Room`/`RoomMember` layout,
-which is outside what can be inferred from the available oracle logs.
+which is outside what can be inferred from the available oracle logs. A code-cave hook of the room logger (`tests/hook_room_pointer.py`) did capture a real `Room*` once (`0x327d670`), but copying the prologue across a relative `call` corrupted execution; after correcting the prologue length the hook no longer fired because the private daemon crashed before room creation. The real-room pointer injection could not be made stable.
