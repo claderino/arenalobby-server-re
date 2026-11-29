@@ -72,5 +72,10 @@ match-result broadcasts are large state machines spanning
 `sub_1FB00`..`sub_289E0` and the `RoomTask`/`ArenaMatchingQueue` classes. They
 require a live room state created by a real game server; single-byte fuzzing of
 the 163-byte create-room request (`tests/fuzz_create_fields.py`) did not yield
-an accepted room, so those transitions remain documented rather than
-reimplemented.
+an accepted room. A further attempt enabling the arena with `cmd 20`
+(format `hc`, enabled 0/1) from both game and arena peers produced no
+`set arena state` diagnostic and no accepted room (`tests/probe_set_arena_state.py`).
+The decomposed `PacketDecoder` object at `DAT_491fa0` uses a vtable and the
+format literal `hqqQcQQCCoqqqqhQQiiccccccsqqbCQi;;;`; Ghidra's six output
+slots could not be mapped unambiguously to `attraction`/`gameMode`, so those
+transitions remain documented rather than reimplemented.
