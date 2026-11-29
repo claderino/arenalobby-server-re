@@ -14,3 +14,4 @@ analysis/__pycache__/
 *.dmp
 *.tmp
 *.bak-*
+tests/gamed_run/
