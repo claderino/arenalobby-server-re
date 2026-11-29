@@ -105,7 +105,11 @@ peer captured the actual room-create broadcast
 byte-identically by the reconstruction. Synthesizing CreateRoom with the
 longer GameDaemon sender format (`tests/build_create_gamedfmt.py`,
 `tests/probe_create_gamedfmt.py`) still produced `team-count=0` in the live
-room, so a populated-room match request remains unavailable. A broader search of the sibling GameDaemon
+room, so a populated-room match request remains unavailable. Instrumenting
+`Room::CreateRoom`'s decoder (`tests/hook_teamcount.py`) and fuzzing each packet
+byte (`tests/fuzz_team_decoder.py`) still yielded `team-count=0` for every
+non-crashing packet, confirming the field cannot be derived from the recovered
+formats alone. A broader search of the sibling GameDaemon
 decompilation found the receiving handler
 `HandleArenaLobbyArenaCreateRoomNotify` (`analysis/search_gamed_formats.py`,
 `arena_notify_format.py`), but its body contains no literal wire format either
