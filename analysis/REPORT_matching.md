@@ -47,10 +47,20 @@ packets. Those transitions are implemented in
 the request's ids and appends a command-specific result code read directly
 from the decompiled `Session_SendFmt` calls.
 
+## Arena/game peer registration (implemented)
+
+The full hello format `hiiiQcihihiiCcCc;;Cqq;` carries a daemon-type field:
+type 0 = gamed (7801), type 1 = arenad (7801 duel / 7802 dungeon). The original
+answers with `09 00 02 00 01 00 00 00 XX`, where `XX` is the channel index
+0 (game 7801), 1 (arena 7801) or 2 (arena 7802); an invalid combination gets
+`06 00 03 00 03 00`. This is implemented and byte-verified by
+`tests/verify_hello_types.py` (4/4 PASS), so fake room/arena peers can now
+register on the internal port before sending match requests.
+
 ## Not yet implemented
 
 Successful-path queue membership, rating-band movement, arena reservation and
 match-result broadcasts are large state machines spanning
 `sub_1FB00`..`sub_289E0` and the `RoomTask`/`ArenaMatchingQueue` classes. They
-require a live room/arena peer to reach; only their formats and heartbeat are
-reproduced here.
+require a live room state (created by a real game server) to reach; only their
+formats, peer registration and heartbeat are reproduced here.

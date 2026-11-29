@@ -74,7 +74,11 @@ public:
         const wchar_t* type = L"unknown";
         int seq = 0;
         auto it = authed_.find(s->id);
-        if (it != authed_.end()) { type = L"game"; seq = it->second; }
+        if (it != authed_.end()) {
+            auto t = types_.find(s->id);
+            type = (t != types_.end() && t->second == 1) ? L"arena" : L"game";
+            seq = it->second;
+        }
         LOGX(1, L"ArenaLobbySessionHandler.cpp", 124,
              L"[arena-lobby], closed, session:0x%I64X, ip:%s, type:%s, seq-id:%d",
              (u64)s->id, AnsiToWide(ip).c_str(), type, seq);
@@ -88,11 +92,13 @@ public:
 
         if (cmd == 1) {
             // Fragment hello: [u16 size][u16 cmd][u32 flag][u32 version][u32 daemon-id].
-            u32 version = 0, daemonId = 0;
-            if (total >= 16) {
-                memcpy(&version, base + 8, 4);
-                memcpy(&daemonId, base + 12, 4);
-            }
+            // Full hello format (after the fragment header):
+            // [u32 version=56][u32 daemon-id][u32 daemon-type][...zero fields]
+            // daemon-type 0 = game (gamed), 1 = arena (arenad).
+            u32 version = 0, daemonId = 0, daemonType = 0;
+            if (total >= 12) memcpy(&version, base + 8, 4);
+            if (total >= 16) memcpy(&daemonId, base + 12, 4);
+            if (total >= 20) memcpy(&daemonType, base + 16, 4);
             if (getenv("ARENA_RE_DEBUG")) {
                 wprintf(L"[dbg] hello total=%d cmd=%d bytes=", total, (int)cmd);
                 for (int i = 0; i < total && i < 20; ++i) wprintf(L"%02X ", base[i]);
@@ -108,7 +114,8 @@ public:
                 blood::Session::SendRawFields(s, fail + 2, sizeof(fail) - 2);
                 return true;
             }
-            bool valid = (daemonId == 7801);  // the only configured gamed id in arena-list
+            // arena-list.xml: 7801 duel (game + arena channels), 7802 dungeon (arena only).
+            bool valid = (daemonId == 7801 && daemonType <= 1) || (daemonId == 7802 && daemonType == 1);
             if (!valid) {
                 char ip[32] = "unknown";
                 struct in_addr a; a.S_un.S_addr = s->peerAddress.s_addr;
@@ -121,7 +128,11 @@ public:
                 return true;
             }
             authed_[s->id] = static_cast<int>(daemonId);
-            const u8 ok[] = { 0x09, 0x00, 0x02, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00 };
+            types_[s->id] = static_cast<int>(daemonType);
+            int channelIndex = (daemonId == 7801) ? static_cast<int>(daemonType)
+                                                  : 2;
+            u8 ok[] = { 0x09, 0x00, 0x02, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00 };
+            ok[8] = static_cast<u8>(channelIndex);
             blood::Session::SendRawFields(s, ok + 2, sizeof(ok) - 2);
             return true;
         }
@@ -184,7 +195,7 @@ public:
                 if (total >= 12) memcpy(&count, base + 4, 8);
                 LOGX(1, L"ArenaLobbySessionHandler.cpp", 2130,
                      L"[arena-lobby], ping received, session-id:%I64X, daemon-type:%d, daemon-id:%d, count:%I64d",
-                     (u64)s->id, 0, authed_[s->id], count);
+                     (u64)s->id, types_[s->id], authed_[s->id], count);
                 u8 reply[10];
                 reply[0] = 0x6f; reply[1] = 0x00;
                 memcpy(reply + 2, &count, 8);
@@ -221,6 +232,7 @@ public:
 
 private:
     std::map<u64, int> authed_;
+    std::map<u64, int> types_;
 };
 
 // -------------------------------------------------------------------------------------------------

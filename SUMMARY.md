@@ -86,8 +86,9 @@ For tests, copy the release somewhere private and rewrite the ports (see
   identity/version, config and data diagnostics, port binding, session
   hello/authorisation/failure paths, ping (cmd 110), the outgoing A2G chatting
   hello + 20 s keepalive, protocol-version notify handling, the periodic
-  matching-queue heartbeat, and the eight verified matchmaking request/reply
-  transitions (9/9 byte-identical replies in `tests/verify_match_replies.py`).
+  matching-queue heartbeat, full game/arena daemon hello registration
+  (`tests/verify_hello_types.py`, 4/4 byte-identical), and the eight verified
+  matchmaking request/reply transitions (`tests/verify_match_replies.py`, 9/9).
   The *success* paths of the matchmaking state machines (queue membership with
   live rooms, arena reservation and match-result broadcasts) were located in
   the decompilation but are not yet implemented; `analysis/REPORT_handlers.md`
