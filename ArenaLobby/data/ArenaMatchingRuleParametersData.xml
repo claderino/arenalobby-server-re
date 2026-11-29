@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><table release-module="ItemData" release-side="arenalobby" type="arena-matching-rule-parameters" version="0.1">
+	<record lower-rating-score-gt="120000" param-type="try-count" season-type="duel-death-match-1vs1" upper-rating-score-lte="141000" value="4"/>
+	<record lower-rating-score-gt="141000" param-type="try-count" season-type="duel-death-match-1vs1" upper-rating-score-lte="151000" value="2"/>
+	<record lower-rating-score-gt="151000" param-type="try-count" season-type="duel-death-match-1vs1" upper-rating-score-lte="159000" value="4"/>
+	<record lower-rating-score-gt="159000" param-type="try-count" season-type="duel-death-match-1vs1" upper-rating-score-lte="175000" value="3"/>
+	<record lower-rating-score-gt="175000" param-type="try-count" season-type="duel-death-match-1vs1" upper-rating-score-lte="191000" value="2"/>
+	<record lower-rating-score-gt="120000" param-type="try-count" season-type="duel-tag-match-3vs3" upper-rating-score-lte="135000" value="6"/>
+	<record lower-rating-score-gt="135000" param-type="try-count" season-type="duel-tag-match-3vs3" upper-rating-score-lte="151000" value="4"/>
+	<record lower-rating-score-gt="151000" param-type="try-count" season-type="duel-tag-match-3vs3" upper-rating-score-lte="159000" value="6"/>
+	<record lower-rating-score-gt="159000" param-type="try-count" season-type="duel-tag-match-3vs3" upper-rating-score-lte="175000" value="4"/>
+	<record lower-rating-score-gt="120000" param-type="try-count" season-type="party-battle-occupation-war" upper-rating-score-lte="137000" value="3"/>
+	<record lower-rating-score-gt="137000" param-type="try-count" season-type="party-battle-occupation-war" upper-rating-score-lte="145000" value="2"/>
+	<record lower-rating-score-gt="145000" param-type="try-count" season-type="party-battle-occupation-war" upper-rating-score-lte="155000" value="3"/>
+	<record lower-rating-score-gt="155000" param-type="try-count" season-type="party-battle-occupation-war" upper-rating-score-lte="195000" value="2"/>
+	<record lower-rating-score-gt="120000" param-type="try-count" season-type="party-battle-capture-the-flag" upper-rating-score-lte="137000" value="3"/>
+	<record lower-rating-score-gt="137000" param-type="try-count" season-type="party-battle-capture-the-flag" upper-rating-score-lte="145000" value="2"/>
+	<record lower-rating-score-gt="145000" param-type="try-count" season-type="party-battle-capture-the-flag" upper-rating-score-lte="155000" value="3"/>
+	<record lower-rating-score-gt="155000" param-type="try-count" season-type="party-battle-capture-the-flag" upper-rating-score-lte="195000" value="2"/>
+	<record lower-rating-score-gt="120000" param-type="try-count" season-type="guild-combat" upper-rating-score-lte="163000" value="6"/>
+	<record lower-rating-score-gt="163000" param-type="try-count" season-type="guild-combat" upper-rating-score-lte="171000" value="5"/>
+	<record lower-rating-score-gt="171000" param-type="try-count" season-type="guild-combat" upper-rating-score-lte="191000" value="4"/>
+</table>

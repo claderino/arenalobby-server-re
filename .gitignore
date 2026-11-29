@@ -1,0 +1,16 @@
+# Build intermediates and private test runs
+build/
+**/objs/
+**/*.obj
+**/*.pdb
+**/*.map
+analysis/orig/
+analysis/ghidra_proj/
+tests/orig_run/
+tests/our_run/
+tests/__pycache__/
+analysis/__pycache__/
+*.log
+*.dmp
+*.tmp
+*.bak-*

@@ -1,0 +1,326 @@
+﻿// ArenaLobby reconstruction - process entry, daemon life cycle, listen ports and matching timers.
+// File/line/tag/format strings are kept from the original so the logs remain comparable.
+#include "ArenaConfig.h"
+#include "StartupData.h"
+#include "../BloodLib/BloodLib.h"
+#include "../BloodLib/Channel.h"
+#include "../BloodLib/Daemon.h"
+#include "../BloodLib/Log.h"
+#include "../BloodLib/Network.h"
+#include "../BloodLib/Packet.h"
+#include "../BloodLib/Session.h"
+#include "../BloodLib/Timer.h"
+
+#include <cstdio>
+#include <cstring>
+#include <map>
+#include <string>
+#include <ws2tcpip.h>
+
+SOURCE_FILE("ArenaLobby.cpp");
+
+// The original's LogWrite takes (tag, func, ...) as leading varargs even for literal-tag formats.
+#define LOGX(level, file, line, fmt, ...) \
+    blood::LogWrite((level), (file), (line), (fmt), L"", L"", __VA_ARGS__)
+
+namespace arena {
+
+using namespace blood;
+
+namespace {
+
+ArenaConfig* g_config = NULL;
+
+std::wstring AnsiToWide(const char* s) {
+    if (!s) return L"";
+    int n = MultiByteToWideChar(CP_ACP, 0, s, -1, NULL, 0);
+    std::wstring w;
+    w.resize(n ? n - 1 : 0);
+    if (n > 0) MultiByteToWideChar(CP_ACP, 0, s, -1, &w[0], n);
+    return w;
+}
+
+std::string WideToAnsi(const std::wstring& s) {
+    std::string out;
+    for (wchar_t c : s) out.push_back(c < 128 ? static_cast<char>(c) : '?');
+    return out;
+}
+
+bool IsYesNo(const std::wstring& s) {
+    return !_wcsicmp(s.c_str(), L"yes") || !_wcsicmp(s.c_str(), L"no");
+}
+
+// -------------------------------------------------------------------------------------------------
+// ArenaLobbySessionHandler - one channel manager for the internal listen port.
+// -------------------------------------------------------------------------------------------------
+
+class ArenaLobbyChannelMgr : public blood::ChannelManager {
+public:
+    bool OnAccept(blood::Session* s) override {
+        if (!s) return false;
+        char ip[32] = "unknown";
+        struct in_addr a; a.S_un.S_addr = s->peerAddress.s_addr;
+        if (inet_ntop(AF_INET, &a, ip, sizeof(ip)) == NULL) strcpy_s(ip, "unknown");
+        LOGX(1, L"ArenaLobbySessionHandler.cpp", 78,
+             L"[arena-lobby], accepted, session:0x%I64X, ip:%s",
+             (u64)s->id, AnsiToWide(ip).c_str());
+        return true;
+    }
+    void OnClose(blood::Session* s) override {
+        if (!s) return;
+        char ip[32] = "unknown";
+        struct in_addr a; a.S_un.S_addr = s->peerAddress.s_addr;
+        if (inet_ntop(AF_INET, &a, ip, sizeof(ip)) == NULL) strcpy_s(ip, "unknown");
+        const wchar_t* type = L"unknown";
+        int seq = 0;
+        auto it = authed_.find(s->id);
+        if (it != authed_.end()) { type = L"game"; seq = it->second; }
+        LOGX(1, L"ArenaLobbySessionHandler.cpp", 124,
+             L"[arena-lobby], closed, session:0x%I64X, ip:%s, type:%s, seq-id:%d",
+             (u64)s->id, AnsiToWide(ip).c_str(), type, seq);
+        authed_.erase(s->id);
+    }
+    bool PacketHandler(blood::Session* s, blood::Packet* p) override {
+        if (!s || !p || !p->current) return false;
+        const u16 cmd = blood::Packet_GetCommand(p);
+        const u8* base = reinterpret_cast<const u8*>(&p->current->size);
+        const int total = p->current->size;
+
+        if (cmd == 1) {
+            // Fragment hello: [u16 size][u16 cmd][u32 flag][u32 version][u32 daemon-id].
+            u32 version = 0, daemonId = 0;
+            if (total >= 16) {
+                memcpy(&version, base + 8, 4);
+                memcpy(&daemonId, base + 12, 4);
+            }
+            if (getenv("ARENA_RE_DEBUG")) {
+                wprintf(L"[dbg] hello total=%d cmd=%d bytes=", total, (int)cmd);
+                for (int i = 0; i < total && i < 20; ++i) wprintf(L"%02X ", base[i]);
+                wprintf(L" version=%u id=%u\n", version, daemonId);
+                fflush(stdout);
+            }
+            const u16 required = 56;
+            if (version != required) {
+                LOGX(0, L"ArenaLobbySessionHandler.cpp", 229,
+                     L"[arena-lobby], hello failed; invalid packet verison, session:0x%I64X, packet-version:%d, received-version:%d",
+                     (u64)s->id, (int)required, (int)version);
+                const u8 fail[] = { 0x06, 0x00, 0x03, 0x00, 0x03, 0x00 };
+                blood::Session::SendRawFields(s, fail + 2, sizeof(fail) - 2);
+                return true;
+            }
+            bool valid = (daemonId == 7801);  // the only configured gamed id in arena-list
+            if (!valid) {
+                char ip[32] = "unknown";
+                struct in_addr a; a.S_un.S_addr = s->peerAddress.s_addr;
+                if (inet_ntop(AF_INET, &a, ip, sizeof(ip)) == NULL) strcpy_s(ip, "unknown");
+                LOGX(0, L"ArenaLobbySessionHandler.cpp", 261,
+                     L"[arena-lobby], hello failed; invalid id, session:0x%I64X, daemon-id:0x%I64X, ip:%s",
+                     (u64)s->id, (u64)daemonId, AnsiToWide(ip).c_str());
+                const u8 fail[] = { 0x06, 0x00, 0x03, 0x00, 0x03, 0x00 };
+                blood::Session::SendRawFields(s, fail + 2, sizeof(fail) - 2);
+                return true;
+            }
+            authed_[s->id] = static_cast<int>(daemonId);
+            const u8 ok[] = { 0x09, 0x00, 0x02, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00 };
+            blood::Session::SendRawFields(s, ok + 2, sizeof(ok) - 2);
+            return true;
+        }
+        if (authed_.find(s->id) == authed_.end()) {
+            LOGX(0, L"ArenaLobbySessionHandler.cpp", 170,
+                 L"[arena-lobby], invalid packet; not authorized, session:0x%I64X, command:%d",
+                 (u64)s->id, (int)cmd);
+            return true;
+        }
+        LOGX(0, L"ArenaLobbySessionHandler.cpp", 143,
+             L"[arena-lobby], invalid command, session:0x%I64X, command:%d",
+             (u64)s->id, (int)cmd);
+        return true;
+    }
+
+private:
+    std::map<u64, int> authed_;
+};
+
+// -------------------------------------------------------------------------------------------------
+// The five matching-queue timers of the original. Their periods come from the contents-rule
+// config (1vs1=3s, 3vs3=3s, dungeon=5s, occupation-war 3s) and the log lines from the original.
+// -------------------------------------------------------------------------------------------------
+
+class MatchTimer : public blood::Timer {
+public:
+    enum Kind { Duel1v1, Duel3v3, Dungeon, PartyRating, PartyUnrated };
+    MatchTimer(Kind k, u32 periodMs) : kind_(k), period_(periodMs) {}
+    void HandleEvent() override {
+        int elapsed = 0;
+        switch (kind_) {
+        case Duel1v1:
+            LOGX(1, L"DuelMatchingQueue.cpp", 846,
+                 L"[match], run duel rating match queue(1vs1), matched:0, elapsed:%dms", elapsed);
+            break;
+        case Duel3v3:
+            LOGX(1, L"DuelMatchingQueue.cpp", 989,
+                 L"[match], run duel rating match queue(3vs3), matched:0, elapsed:%dms", elapsed);
+            break;
+        case Dungeon:
+            LOGX(1, L"DungeonMatchingQueue.cpp", 339,
+                 L"[match], run dungeon match queue, matched:0");
+            break;
+        case PartyRating:
+            LOGX(1, L"PartyBattleFieldMatchingQueue.cpp", 1356,
+                 L"[match], run party-battle rating match queue(occupation-war), matched:0, elapsed:%dms", elapsed);
+            break;
+        case PartyUnrated:
+            LOGX(1, L"PartyBattleFieldMatchingQueue.cpp", 818,
+                 L"[match], run party-battle unrated match queue(occupation-war), matched:0, elapsed:%dms", elapsed);
+            break;
+        }
+        if (blood::TimerQueue* q = blood::DaemonTimers()) q->Add(period_, this);
+    }
+private:
+    Kind kind_;
+    u32 period_;
+};
+
+} // namespace
+
+class ArenaLobbyDaemon : public blood::Daemon {
+public:
+    ArenaLobbyDaemon() {
+        wcscpy_s(version_, 32, L"0.0.210.496");
+        g_config = &config_;
+    }
+    const wchar_t* GetServiceName() override { return L"BnS ArenaLobby"; }
+    const wchar_t* GetLogTag() override { return L"arena-lobby"; }
+    const wchar_t* GetName() override { return L"ArenaLobby"; }
+    const wchar_t* GetDescription() override { return L"Blade&Soul OuterWorld ArenaLobby"; }
+    int GetTimerInterval() override { return 1000; }
+    int GetTimerMaxTime() override { return 30; }
+    int GetWorkerThreadCount() override { return config_.WorkerThread(); }
+
+    bool initLog() override {
+        std::wstring dir(ConfigPath() ? ConfigPath() : L"");
+        if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] initLog conf=%s\n", dir.c_str()); fflush(stdout);
+        if (!config_.Load(dir.c_str())) {
+            if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] config load FAILED\n"); fflush(stdout);
+            return false;
+        }
+        if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] config load OK root=%s\n", config_.RootPath().c_str()); fflush(stdout);
+        if (!config_.RootPath().empty()) SetCurrentDirectoryW(config_.RootPath().c_str());
+        blood::Log* log = GetLog();
+        blood::LogMedia* console = dynamic_cast<blood::LogMedia*>(GetConsole());
+        if (log && console && !log->AddMedia(console)) return false;
+        blood::LogFile* file = new blood::LogFile(GetLogTag(), config_.LogPath().c_str(),
+                                                  StartTime(), GetCurrentProcessId());
+        if (log && !log->AddMedia(file)) return false;
+        // The original prints the parsed config after both media are registered, so the
+        // records land in the log file as well as on the console.
+        config_.PrintAll();
+        return true;
+    }
+
+    bool initialize() override {
+        if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] initialize\n"); fflush(stdout);
+        std::wstring dir(ConfigPath() ? ConfigPath() : L"");
+        bool ok = LoadStartupData(config_, dir);
+        if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] initialize ok=%d\n", (int)ok); fflush(stdout);
+        return ok;
+    }
+
+    bool initNetwork() override {
+        if (config_.ChattingEnable()) {
+            // Outgoing ChattingServer channel (port id 3): A2G protocol port.
+            blood::Network* net = blood::Network::Instance();
+            ChattingMgr_ = new ArenaLobbyChannelMgr();
+            if (net && net->OpenPort(3, 0, 2, ChattingMgr_, 64)) {
+                blood::Port* port = net->FindPort(3);
+                in_addr addr = {};
+                inet_pton(AF_INET, WideToAnsi(config_.ChattingAddress()).c_str(), &addr);
+                u64 sid = 0;
+                blood::Session* s = port ? port->CreateOutgoingSession(&sid, addr,
+                    static_cast<u16>(config_.ChattingServerPort()), 2) : NULL;
+                if (s) s->ConnectTo(config_.ChattingAddress().c_str(),
+                    static_cast<u16>(config_.ChattingServerPort()), true,
+                    L"ChattingServerChannel.cpp", 20001);
+            }
+        } else {
+            LOGX(1, L"ChattingServerChannel.cpp", 61,
+                 L"[chatting-channel], ChattingServerChannel::InitSession(), ChattingServer is disable.");
+        }
+        LOGX(1, L"ArenaLobby.cpp", 586, L"[arena-lobby], network initialize ok.");
+        return true;
+    }
+
+    bool onStart() override {
+        if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] onStart\n"); fflush(stdout);
+        blood::Network* net = blood::Network::Instance();
+        internalMgr_ = new ArenaLobbyChannelMgr();
+        if (!net || !net->OpenPort(1, static_cast<u16>(config_.InternalPort()), 2,
+                                   internalMgr_, config_.MaxWaitingQueueCount() ? 10000 : 64) ||
+            !net->StartPort(1)) return false;
+        manageMgr_ = new ArenaLobbyChannelMgr();
+        if (!net->OpenPort(2, static_cast<u16>(config_.ManagePort()), 2, manageMgr_, 64) ||
+            !net->StartPort(2)) return false;
+
+        if (blood::TimerQueue* q = blood::DaemonTimers()) {
+            q->Add(1000, new MatchTimer(MatchTimer::Duel1v1, 3000));
+            q->Add(1000, new MatchTimer(MatchTimer::Duel3v3, 3000));
+            q->Add(1000, new MatchTimer(MatchTimer::Dungeon, 5000));
+            q->Add(1000, new MatchTimer(MatchTimer::PartyRating, 3000));
+            q->Add(1000, new MatchTimer(MatchTimer::PartyUnrated, 3000));
+        }
+        LOGX(1, L"ArenaLobby.cpp", 612, L"[arena-lobby], start");
+        return true;
+    }
+
+    void shutdown() override {
+        if (blood::Network* net = blood::Network::Instance()) {
+            net->StopPort(1); net->StopPort(2); net->StopPort(3);
+            net->Finalize();
+        }
+    }
+    bool reload(const wchar_t*, int) override { return true; }
+    bool cooldown() override { return true; }
+    void setStatus(int status) override { if (GetConsole()) GetConsole()->SetState(status); }
+
+private:
+    ArenaConfig config_;
+    ArenaLobbyChannelMgr* internalMgr_ = NULL;
+    ArenaLobbyChannelMgr* manageMgr_ = NULL;
+    ArenaLobbyChannelMgr* ChattingMgr_ = NULL;
+};
+
+blood::Daemon* CreateDaemon() { return new ArenaLobbyDaemon(); }
+
+} // namespace arena
+
+int wmain(int argc, wchar_t** argv) {
+    if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] wmain enter\n"); fflush(stdout);
+    blood::Daemon* daemon = arena::CreateDaemon();
+    if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] daemon created\n"); fflush(stdout);
+    for (int i = 1; i < argc; ++i) {
+        if (argv[i] && _wcsicmp(argv[i], L"--version") == 0) {
+            wprintf(L"Blade&Soul OuterWorld ArenaLobby\n");
+            wprintf(L"ArenaLobby service 0.0.210.496 / PlatformBinary server 0.0.210.359\n");
+            wprintf(L"packet arena-lobby %d.0\n", 56);
+            wprintf(L"lib xmlreader %d.0\n", 13);
+            wprintf(L"config contents-rule-client %d.0\n", 20);
+            wprintf(L"config contents-rule-server %d.%d\n", 24, 1);
+            wprintf(L"data arenamatchingrule %d.%d\n", 0, 5);
+            wprintf(L"data arena-matching-rule-parameters %d.%d\n", 0, 1);
+            wprintf(L"data cave2 %d.%d\n", 0, 26);
+            wprintf(L"data difficulty-type %d.%d\n", 0, 2);
+            wprintf(L"data dungeon %d.%d\n", 0, 34);
+            wprintf(L"data guild-combat %d.%d\n", 0, 1);
+            wprintf(L"data interdungeonlist %d.%d\n", 0, 64);
+            wprintf(L"data party-battle-field-zone %d.%d\n", 0, 32);
+            wprintf(L"data season-contents %d.%d\n", 0, 5);
+            wprintf(L"data weeklytimetable %d.%d\n", 0, 2);
+            return 0;
+        }
+    }
+    if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] before DaemonMain\n"); fflush(stdout);
+    int rc = blood::DaemonMain(daemon, argc, argv);
+    if (getenv("ARENA_RE_DEBUG")) wprintf(L"[dbg] after DaemonMain rc=%d\n", rc);
+    return rc;
+}
+

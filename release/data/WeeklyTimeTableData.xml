@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><table release-module="LocalizationData" release-side="arenalobby" type="WeeklyTimeTable" version="0.2">
+	<record alias="Duel_Match_1vs1_01" enable="y"/>
+	<record alias="Duel_Match_1vs1_02" enable="y"/>
+	<record alias="Tag_Match_3vs3_01" enable="y"/>
+	<record alias="Tag_Match_3vs3_02" enable="y"/>
+	<record alias="PartyBattle_DragonValley_01" enable="y"/>
+	<record alias="PartyBattle_DragonValley_02" enable="y"/>
+	<record alias="PartyBattle_DragonValley_03" enable="y"/>
+	<record alias="CheonSangBunJi_01" enable="n"/>
+	<record alias="CheonSangBunJi_02" enable="n"/>
+	<record alias="PartyBattle_Dragon_Solo" enable="y" fri-end-hour-1="30" fri-start-hour-1="6" mon-end-hour-1="30" mon-start-hour-1="6" sat-end-hour-1="30" sat-start-hour-1="6" sun-end-hour-1="30" sun-start-hour-1="6" thu-end-hour-1="30" thu-start-hour-1="6" tue-end-hour-1="30" tue-start-hour-1="6" wed-end-hour-1="30" wed-start-hour-1="6"/>
+	<record alias="PartyBattle_Whale_Solo" enable="y"/>
+	<record alias="PartyBattle_Dragon_Team" enable="y" fri-end-hour-1="30" fri-start-hour-1="6" mon-end-hour-1="30" mon-start-hour-1="6" sat-end-hour-1="30" sat-start-hour-1="6" sun-end-hour-1="30" sun-start-hour-1="6" thu-end-hour-1="30" thu-start-hour-1="6" tue-end-hour-1="30" tue-start-hour-1="6" wed-end-hour-1="30" wed-start-hour-1="6"/>
+	<record alias="PartyBattle_Whale_Team" enable="y"/>
+	<record alias="PartyBattle_WhaleLake_01" enable="y"/>
+	<record alias="PartyBattle_WhaleLake_02" enable="y"/>
+	<record alias="GuildCombat_01" enable="y"/>
+	<record alias="GuildCombat_Test_01" enable="y"/>
+</table>

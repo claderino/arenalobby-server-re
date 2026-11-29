@@ -1,0 +1,16 @@
+; version_strings  (14 hits)
+; RVA       SEC     TYPE TEXT
+0x00247E72  .bns1    A  GetFileVersionInfoSizeW
+0x0026538C  .bns1    A  GetFileVersionInfoW
+0x003D17CC  .bns1    A  VERSION.dll
+0x005721AE  .rsrc    W  VS_VERSION_INFO
+0x00572260  .rsrc    W  NCSoft
+0x00572298  .rsrc    W  Blade & Soul ArenaLobby Daemon
+0x005722DE  .rsrc    W  FileVersion
+0x00572328  .rsrc    W  ArenaLobby
+0x00572346  .rsrc    W  LegalCopyright
+0x00572364  .rsrc    W  Copyright (C) 2012
+0x005723B4  .rsrc    W  ArenaLobby.exe
+0x005723F4  .rsrc    W  Blade & Soul ArenaLobby Daemon
+0x0057243A  .rsrc    W  ProductVersion
+0x005724B0  .rsrc    A  <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">

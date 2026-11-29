@@ -1,0 +1,16 @@
+Blade&Soul OuterWorld ArenaLobby
+ArenaLobby service 0.0.210.496 / PlatformBinary server 0.0.210.359
+packet arena-lobby 56.0
+lib xmlreader 13.0
+config contents-rule-client 20.0
+config contents-rule-server 24.1
+data arenamatchingrule 0.5
+data arena-matching-rule-parameters 0.1
+data cave2 0.26
+data difficulty-type 0.2
+data dungeon 0.34
+data guild-combat 0.1
+data interdungeonlist 0.64
+data party-battle-field-zone 0.32
+data season-contents 0.5
+data weeklytimetable 0.2

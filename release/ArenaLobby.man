@@ -1,0 +1,156 @@
+﻿<?xml version='1.0' encoding='utf-8' standalone='yes'?>
+<instrumentationManifest
+    xmlns="http://schemas.microsoft.com/win/2004/08/events"
+    xmlns:trace="http://schemas.microsoft.com/win/2004/08/events/trace"
+    xmlns:win="http://manifests.microsoft.com/win/2004/08/windows/events"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://schemas.microsoft.com/win/2004/08/events eventman.xsd"
+    >
+  <instrumentation>
+    <counters
+			xmlns="http://schemas.microsoft.com/win/2005/12/counters"
+			xmlns:auto-ns1="http://schemas.microsoft.com/win/2004/08/events"
+			schemaVersion="1.1"
+			>
+      <provider callback = "custom"
+                applicationIdentity = "ArenaLobby.exe"
+                providerName = "ArenaLobby"
+                providerType = "userMode"
+                symbol = "ArenaLobby"
+                providerGuid = "{222F9472-692C-49FF-8B5E-E1B98AF772EB}">
+        <!-- BnS ArenaLobby CommonCounterSet -->
+        <counterSet	guid = "{7EE1FE97-8AE1-4FE3-8398-5ECE231C5C23}"
+                uri = "BnS.ArenaLobby.CommonCounterSet"
+                name = "BnS ArenaLobby CommonCounterSet"
+                description = "BnS ArenaLobby CommonCounterSet"
+                symbol = "ArenaLobbyCommon"
+                instances = "multipleAggregate">
+          <counter id = "1"
+                   uri = "BnS.ArenaLobby.CommonCounterSet.GuildCombatGuildCount"
+                   name = "TotalGuildCombatGuildCount"
+                   description = "Matching and Playing GuildCombat Guild Count (in ArenaLobby)"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+        </counterSet>
+
+        <!-- BnS ArenaLobby RoomCounterSet -->
+        <counterSet guid = "{33A196DF-639C-44D8-934C-4AC7954DAB66}"
+                uri = "BnS.ArenaLobby.RoomCounterSet"
+                name = "BnS ArenaLobby RoomCounterSet"
+                description = "BnS ArenaLobby RoomCounterSet"
+                symbol = "Room"
+                instances = "multiple">
+          <counter id = "1"
+                   uri = "BnS.ArenaLobby.RoomCounterSet.RoomPcCount"
+                   name = "TotalRoomPcCount"
+                   description = "Room Pc Count (in ArenaLobby)"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "2"
+                   uri = "BnS.ArenaLobby.RoomCounterSet.MaxRoomPcCount"
+                   name = "MaxRoomPcCount"
+                   description = "Max Room Pc Count"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "3"
+                   uri = "BnS.ArenaLobby.RoomCounterSet.RoomCount"
+                   name = "TotalRoomCount"
+                   description = "Room Count"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "4"
+                   uri = "BnS.ArenaLobby.RoomCounterSet.MaxRoomCount"
+                   name = "MaxRoomCount"
+                   description = "Max Waiting Room Count"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "5"
+                   uri = "BnS.ArenaLobby.RoomCounterSet.WaitingRoomCount"
+                   name = "WaitingRoomCount"
+                   description = "Waiting Room Count"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "6"
+                   uri = "BnS.ArenaLobby.RoomCounterSet.MaxWaitingRoomCount"
+                   name = "MaxWaitingRoomCount"
+                   description = "Max Waiting Room Count"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "7"
+                   uri = "BnS.ArenaLobby.RoomCounterSet.WaitingRoomPcCount"
+                   name = "WaitingRoomPcCount"
+                   description = "Waiting Room Pc Count"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+        </counterSet>
+
+        <!-- BnS ArenaLobby ArenaCounterSet -->
+        <counterSet guid = "{8C01D467-8665-4568-8561-D039309ADC5E}"
+                uri = "BnS.ArenaLobby.ArenaCounterSet"
+                name = "BnS ArenaLobby ArenaCounterSet"
+                description = "BnS ArenaLobby ArenaCounterSet"
+                symbol = "Arena"
+                instances = "multiple">
+          <counter id = "1"
+                   uri = "BnS.ArenaLobby.ArenaCounterSet.ArenaId"
+                   name = "ArenaId"
+                   description = "Arena Id"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "2"
+                   uri = "BnS.ArenaLobby.ArenaCounterSet.PcReservedCount"
+                   name = "PcReservedCount"
+                   description = "reserved player count of arena"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "3"
+                   uri = "BnS.ArenaLobby.ArenaCounterSet.PcOccupiedCount"
+                   name = "PcOccupiedCount"
+                   description = "occupied player count of arena"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "4"
+                   uri = "BnS.ArenaLobby.ArenaCounterSet.PcReservedExtraCount"
+                   name = "PcReservedExtraCount"
+                   description = "reserved extra player count of arena"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "5"
+                   uri = "BnS.ArenaLobby.ArenaCounterSet.PcMax"
+                   name = "PcMax"
+                   description = "player max count of arena"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "6"
+                   uri = "BnS.ArenaLobby.ArenaCounterSet.DisconnectedPcCount"
+                   name = "DisconnectedPcCount"
+                   description = "disconnected player count of arena"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+          <counter id = "7"
+                   uri = "BnS.ArenaLobby.ArenaCounterSet.SpectatorCount"
+                   name = "SpectatorCount"
+                   description = "spectator count of arena"
+                   type = "perf_counter_large_rawcount"
+                   detailLevel = "standard">
+          </counter>
+        </counterSet>
+      </provider>
+    </counters>
+  </instrumentation>
+</instrumentationManifest>

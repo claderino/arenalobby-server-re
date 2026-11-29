@@ -1,0 +1,10 @@
+; packet_cmd_names  (8 hits)
+; RVA       SEC     TYPE TEXT
+0x0023F2F2  .bns1    A  GetCommandLineW
+0x00247E54  .bns1    A  _amsg_exit
+0x00266592  .bns1    A  WSASend
+0x00369958  .bns1    A  WSARecv
+0x003F372A  .bns1    A  CommandLineToArgvW
+0x00572543  .rsrc    A  <requestedPrivileges>
+0x00572560  .rsrc    A  <requestedExecutionLevel level="asInvoker" uiAccess="false"></requestedExecutionLevel>
+0x005725C0  .rsrc    A  </requestedPrivileges>

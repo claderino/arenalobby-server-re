@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><table release-module="ZoneData0" release-side="arenalobby" type="party-battle-field-zone" version="0.32">
+	<record alias="PartyBattle_DragonValley" available-solo-matching-weekly-time="PartyBattle_Dragon_Solo" available-team-matching-weekly-time="PartyBattle_Dragon_Team" enable-team-matching="y" enable-unrated-join="y" enable-unrated-matching="y" id="1" required-level="50" required-mastery-level="1" required-member-count-team-matching="2" type="occupation-war"/>
+	<record alias="PartyBattle_CTF" available-solo-matching-weekly-time="PartyBattle_Whale_Solo" available-team-matching-weekly-time="PartyBattle_Whale_Team" enable-team-matching="y" enable-unrated-join="y" enable-unrated-matching="y" id="2" required-level="55" required-mastery-level="1" required-member-count-team-matching="2" type="capture-the-flag"/>
+</table>

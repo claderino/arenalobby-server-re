@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?><table release-module="ZoneData0" release-side="arenalobby" type="dungeon" version="0.37">
+	<record alias="Dungeon_test" dungeon-type="bind" id="1"/>
+	<record alias="Dungeon_test2" dungeon-type="unbind" id="2"/>
+	<record alias="Dungeon_ChungGakjiBu" dungeon-type="unbind" id="3" required-level="1"/>
+	<record alias="Dungeon_HeaSangMuDom" dungeon-type="unbind" id="4" required-level="1"/>
+	<record alias="Dungeon_DongHae_chungkak_A" dungeon-type="unbind" id="5" required-level="1"/>
+	<record alias="Dungeon_DongHae_chungkak_B" dungeon-type="unbind" id="6" required-level="1"/>
+	<record alias="Dungeon_MusinTower" dungeon-type="unbind" id="7"/>
+	<record alias="Dungeon_DongHae_chungkak_B_mini" dungeon-type="unbind" id="8" required-level="1"/>
+	<record alias="Dungeon_LightningStorm" dungeon-type="unbind" id="9" required-level="1"/>
+	<record alias="Dungeon_JunOBoMul" dungeon-type="unbind" id="10" required-level="1"/>
+	<record alias="Dungeon_LakeDg" dungeon-type="unbind" id="11" required-level="1"/>
+	<record alias="Dungeon_DokGuMiGul" dungeon-type="unbind" id="12" required-level="1"/>
+	<record alias="Dungeon_SnakeScalesVally" dungeon-type="unbind" id="13" required-level="1"/>
+	<record alias="Dungeon_TakMaGul" dungeon-type="unbind" id="15" required-level="1"/>
+	<record alias="Dungeon_BaekCheong_Sulokgoong" dungeon-type="unbind" id="16" required-level="1"/>
+	<record alias="Dungeon_GuiMunGuan_Nightmare" dungeon-type="unbind" id="17" required-level="1"/>
+	<record alias="Dungeon_SulinDongGul" dungeon-type="unbind" id="18" required-level="1"/>
+	<record alias="Dungeon_MusinTower_SimHwa" dungeon-type="unbind" id="20"/>
+	<record alias="Dungeon_Labyrinth" dungeon-type="unbind" id="21" required-level="1"/>
+	<record alias="Dungeon_BlackDragon_D" dungeon-type="unbind" id="22" required-level="1"/>
+	<record alias="Dungeon_Whanmadan" dungeon-type="unbind" id="23" required-level="50"/>
+	<record alias="Dungeon_HuekUmmLim" dungeon-type="unbind" id="24" required-level="1"/>
+	<record alias="Dungeon_HaeMuJin" dungeon-type="unbind" id="25" required-level="1"/>
+	<record alias="Dungeon_HeukRyong_Epic6" dungeon-type="unbind" id="26" required-level="1"/>
+	<record alias="Dungeon_DongHae_chungkak_B_mini_50lv" dungeon-type="bind" id="27" required-level="1"/>
+	<record alias="Dungeon_HeaSangMuDom_50Lv" dungeon-type="unbind" id="28" required-level="50"/>
+	<record alias="Dungeon_YoungjiRun" dungeon-type="bind" id="29" required-level="16"/>
+	<record alias="Dungeon_ChunMyungJiWii" dungeon-type="unbind" id="30" required-level="1"/>
+	<record alias="Dungeon_PaCheon_blacksmith" dungeon-type="unbind" id="31" required-level="50"/>
+	<record alias="Dungeon_Ice_Shooting" dungeon-type="bind" id="32" required-level="16"/>
+	<record alias="Dungeon_Bongin_NaRyuSeongJi" dungeon-type="unbind" id="33" required-level="50"/>
+	<record alias="Dungeon_MusinTower_1_T_Event" dungeon-type="bind" id="34" required-level="16"/>
+	<record alias="Dungeon_MusinTower_extend" dungeon-type="unbind" id="35"/>
+	<record alias="Dungeon_BubGiGongJang" dungeon-type="unbind" id="36" required-level="50"/>
+	<record alias="Dungeon_BimilJeondang" dungeon-type="unbind" id="37" required-level="50"/>
+	<record alias="Dungeon_GangTaeGong" dungeon-type="unbind" id="38" required-level="50"/>
+	<record alias="Dungeon_DesperadosIsland" dungeon-type="unbind" id="39" required-level="50"/>
+	<record alias="Dungeon_SkyPlayground" dungeon-type="bind" id="40" required-level="50"/>
+	<record alias="Dungeon_TreeVill" dungeon-type="unbind" id="41" required-level="55"/>
+	<record alias="Dungeon_HookCanyon" dungeon-type="unbind" id="42" required-level="55"/>
+</table>

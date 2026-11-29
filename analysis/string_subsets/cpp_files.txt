@@ -1,0 +1,4 @@
+; cpp_files  (2 hits)
+; RVA       SEC     TYPE TEXT
+0x002A0A62  .bns1    A  :<\.H
+0x0041FE27  .bns1    A  ~&I.h,D

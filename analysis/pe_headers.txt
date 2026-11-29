@@ -1,0 +1,80 @@
+FILE: D:\service\ArenaLobby\bin\ArenaLobby.exe
+size on disk: 3384832 bytes
+Machine: 0x8664  NumberOfSections: 9  TimeDateStamp: 0x5948bcd6 (2017-06-20T06:12:38Z)
+Magic: 0x20b (PE32+)
+ImageBase: 0x140000000  AddressOfEntryPoint: 0x4110f8  SizeOfImage: 0x573000  SizeOfHeaders: 0x400
+FileAlignment: 0x200  SectionAlignment: 0x1000  Subsystem: 3  DllCharacteristics: 0x8140
+
+== SECTIONS ==
+Name     VirtualAddr   VirtSize     RawPtr    RawSize Characteristics  flags
+.text        0x1000    0x7861c        0x0        0x0 0x60000020  CODE,EXECUTE,READ
+.rdata      0x7a000    0x4ecfa        0x0        0x0 0x40000040  INIT_DATA,READ
+.data       0xc9000     0x5528        0x0        0x0 0xc0000040  INIT_DATA,READ,WRITE
+.pdata      0xcf000     0x6894        0x0        0x0 0x40000040  INIT_DATA,READ
+.tls        0xd6000       0x91        0x0        0x0 0xc0000040  INIT_DATA,READ,WRITE
+.bns0       0xd7000   0x15ff74        0x0        0x0 0x60000060  CODE,INIT_DATA,EXECUTE,READ
+.bns1      0x237000   0x3396ec      0x400   0x339800 0x68000060  CODE,INIT_DATA,EXECUTE,READ
+.reloc     0x571000       0xac   0x339c00      0x200 0x40000040  INIT_DATA,READ
+.rsrc      0x572000      0xf78   0x339e00      0x800 0x40000040  INIT_DATA,READ
+
+== DATA DIRECTORIES (nonzero) ==
+  dir[ 1] IMAGE_DIRECTORY_ENTRY_IMPORT rva=0x23e2d0 size=0x118
+  dir[ 2] IMAGE_DIRECTORY_ENTRY_RESOURCE rva=0x572000 size=0xf78
+  dir[ 3] IMAGE_DIRECTORY_ENTRY_EXCEPTION rva=0x569a50 size=0x6c9c
+  dir[ 5] IMAGE_DIRECTORY_ENTRY_BASERELOC rva=0x571000 size=0xac
+  dir[ 9] IMAGE_DIRECTORY_ENTRY_TLS    rva=0x3fb888 size=0xb8
+  dir[12] IMAGE_DIRECTORY_ENTRY_IAT    rva=0x380000 size=0x760
+
+== IMPORTS ==
+  KERNEL32.dll                     78 imports
+      ResetEvent, WaitForMultipleObjects, FormatMessageW, VirtualQuery, HeapAlloc, SetUnhandledExceptionFilter, GetCurrentProcess, CreateDirectoryW, OutputDebugStringW, GetCurrentThread, GetProcessHeap, WriteFile, WideCharToMultiByte, GetModuleFileNameW, CreateFileW, RaiseException, GetCurrentDirectoryW, GetCurrentThreadId, GetTickCount, GetConsoleWindow, TerminateProcess, GetLastError, PostQueuedCompletionStatus, GetTickCount64, SetFilePointer, InitializeCriticalSectionAndSpinCount, TerminateThread, MultiByteToWideChar, CreateIoCompletionPort, SetConsoleTextAttribute, WaitForSingleObject, GetStdHandle, GetConsoleScreenBufferInfo, SetConsoleCtrlHandler, GetSystemInfo, ConnectNamedPipe, CreateNamedPipeW, ReadFile, GetOverlappedResult, DisconnectNamedPipe, LocalFree, FreeConsole, GetCommandLineW, lstrlenW, HeapReAlloc, HeapFree, HeapDestroy, HeapCreate, VirtualAlloc, HeapSetInformation, VirtualProtect, GetQueuedCompletionStatus, GetFileSize, QueryPerformanceCounter, RtlCaptureContext, RtlLookupFunctionEntry, RtlVirtualUnwind, SetEvent, CreateEventW, CloseHandle, SwitchToThread, GetLocalTime, GetCurrentProcessId, Sleep, SetCurrentDirectoryW, FreeLibrary, GetProcAddress, LoadLibraryW, LeaveCriticalSection, EnterCriticalSection, DeleteCriticalSection, IsDebuggerPresent, UnhandledExceptionFilter, DecodePointer, EncodePointer, WriteConsoleW, InitializeCriticalSection, GetSystemTimeAsFileTime
+  USER32.dll                       2 imports
+      SetWindowTextW, GetWindowTextW
+  ADVAPI32.dll                     13 imports
+      DeregisterEventSource, ControlService, ReportEventW, RegisterServiceCtrlHandlerW, SetServiceStatus, QueryServiceStatus, StartServiceCtrlDispatcherW, OpenServiceW, OpenSCManagerW, DeleteService, CloseServiceHandle, RegisterEventSourceW, CreateServiceW
+  SHELL32.dll                      1 imports
+      CommandLineToArgvW
+  MSVCP100.dll                     4 imports
+      ??1_Container_base12@std@@QEAA@XZ, ?_Xlength_error@std@@YAXPEBD@Z, ?_Xout_of_range@std@@YAXPEBD@Z, ?_Orphan_all@_Container_base0@std@@QEAAXXZ
+  MSVCR100.dll                     73 imports
+      _wstat64i32, _wfopen_s, fprintf, fclose, wprintf_s, wprintf, vswprintf_s, wcscpy_s, _wcslwr_s, rand, memmove, swprintf_s, _wtoi, _vsnwprintf, wcsncpy, _snwprintf_s, _wsplitpath_s, _vswprintf_c_l, sprintf_s, wcsncat, wcsftime, strftime, _mktime64, _wcsnicmp, srand, wcstok_s, exit, _beginthreadex, strcpy_s, wcsncmp, towupper, iswdigit, vwprintf, free, malloc, _time64, wcscat_s, __CxxFrameHandler3, _vsnwprintf_s, memcpy, iswspace, wcschr, memset, _wtoi64, _wtof, _mktime32, _CxxThrowException, ??_V@YAXPEAX@Z, __C_specific_handler, ?terminate@@YAXXZ, _unlock, __dllonexit, _lock, _onexit, _amsg_exit, __wgetmainargs, _XcptFilter, _exit, _cexit, __winitenv, _initterm, _initterm_e, _configthreadlocale, __setusermatherr, _commode, _fmode, __set_app_type, __crt_debugger_hook, ?_type_info_dtor_internal_method@type_info@@QEAAXXZ, _wcsicmp, _purecall, wcsncpy_s, _localtime64_s
+  SHLWAPI.dll                      5 imports
+      PathIsFileSpecW, PathCombineW, PathRemoveFileSpecW, PathAddBackslashW, PathFindFileNameW
+  WINMM.dll                        1 imports
+      timeGetTime
+  VERSION.dll                      3 imports
+      GetFileVersionInfoW, VerQueryValueW, GetFileVersionInfoSizeW
+  WS2_32.dll                       28 imports
+      htonl, inet_addr, WSACleanup, WSASocketW, WSAStartup, inet_ntoa, WSAStringToAddressW, ntohs, gethostbyname, WSACloseEvent, freeaddrinfo, htons, getaddrinfo, gethostname, bind, setsockopt, getsockname, WSARecv, listen, connect, WSASend, WSAGetLastError, WSAEnumNetworkEvents, socket, WSAEventSelect, WSACreateEvent, closesocket, WSAIoctl
+  IPHLPAPI.DLL                     1 imports
+      GetAdaptersAddresses
+  KERNEL32.dll                     12 imports
+      LocalAlloc, LocalFree, GetModuleFileNameW, GetProcessAffinityMask, SetProcessAffinityMask, SetThreadAffinityMask, Sleep, ExitProcess, FreeLibrary, LoadLibraryA, GetModuleHandleA, GetProcAddress
+  USER32.dll                       2 imports
+      GetProcessWindowStation, GetUserObjectInformationW
+
+== EXPORTS ==
+  (no export directory)
+
+== VERSION RESOURCES ==
+  StringTable lang=
+    CompanyName                  = NCSoft
+    FileDescription              = Blade & Soul ArenaLobby Daemon
+    FileVersion                  = 0.0.0.1
+    InternalName                 = ArenaLobby
+    LegalCopyright               = Copyright (C) 2012
+    OriginalFilename             = ArenaLobby.exe
+    ProductName                  = Blade & Soul ArenaLobby Daemon
+    ProductVersion               = 0.0.0.1
+  FixedFileInfo:
+    FileVersionMS          = 0x0
+    FileVersionLS          = 0xd201f0
+    ProductVersionMS       = 0x0
+    ProductVersionLS       = 0xd201f0
+    FileFlagsMask          = 0x3f
+    FileFlags              = 0x0
+    FileOS                 = 0x40004
+    FileType               = 0x1
+    FileSubtype            = 0x0
+    FileVersion   = 0.0.210.496
+    ProductVersion= 0.0.210.496

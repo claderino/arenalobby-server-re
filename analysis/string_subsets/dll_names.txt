@@ -1,0 +1,14 @@
+; dll_names  (12 hits)
+; RVA       SEC     TYPE TEXT
+0x00255320  .bns1    A  KERNEL32.dll
+0x002576A2  .bns1    A  MSVCR100.dll
+0x00368A64  .bns1    A  WINMM.dll
+0x003822C1  .bns1    A  }MSVCP100.dll
+0x00389EA8  .bns1    A  SHELL32.dll
+0x0038BAB8  .bns1    A  SHLWAPI.dll
+0x003D17CC  .bns1    A  VERSION.dll
+0x003D47DE  .bns1    A  WS2_32.dll
+0x003F501A  .bns1    A  ADVAPI32.dll
+0x003FC6DC  .bns1    A  IPHLPAPI.DLL
+0x00405A74  .bns1    A  USER32.dll
+0x005723B4  .rsrc    W  ArenaLobby.exe

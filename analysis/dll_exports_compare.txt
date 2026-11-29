@@ -1,0 +1,91 @@
+== XmlReader_sv64.dll ==
+  D:\service\ArenaLobby\bin\XmlReader_sv64.dll
+    7 named exports, 7 total exports, ordinals 1..7
+    CreateXmlConfigReader, CreateXmlReader, DecodeFromConfigPacket, DestroyXmlConfigReader, DestroyXmlReader, EncodeToConfigPacket, GetInterfaceVersion
+  C:\serverside_re\ranking\XmlReader_sv64\build\XmlReader_sv64.dll
+    7 named exports, 7 total exports, ordinals 1..7
+    CreateXmlConfigReader, CreateXmlReader, DecodeFromConfigPacket, DestroyXmlConfigReader, DestroyXmlReader, EncodeToConfigPacket, GetInterfaceVersion
+  C:\serverside_re\ranking\release\XmlReader_sv64.dll
+    7 named exports, 7 total exports, ordinals 1..7
+    CreateXmlConfigReader, CreateXmlReader, DecodeFromConfigPacket, DestroyXmlConfigReader, DestroyXmlReader, EncodeToConfigPacket, GetInterfaceVersion
+  C:\serverside_re\accountinventory\XmlReader_sv64\build\XmlReader_sv64.dll
+    7 named exports, 7 total exports, ordinals 1..7
+    CreateXmlConfigReader, CreateXmlReader, DecodeFromConfigPacket, DestroyXmlConfigReader, DestroyXmlReader, EncodeToConfigPacket, GetInterfaceVersion
+  C:\serverside_re\postoffice\PostOfficeDaemon\XmlReader_sv64\build\XmlReader_sv64.dll
+    7 named exports, 7 total exports, ordinals 1..7
+    CreateXmlConfigReader, CreateXmlReader, DecodeFromConfigPacket, DestroyXmlConfigReader, DestroyXmlReader, EncodeToConfigPacket, GetInterfaceVersion
+
+== bsConsole_sv64.dll ==
+  D:\service\ArenaLobby\bin\bsConsole_sv64.dll
+    3 named exports, 3 total exports, ordinals 1..3
+    CreateConsoleWindow, DestroyConsoleWindow, GetInterfaceVersion
+  C:\serverside_re\ranking\bsConsole_sv64\build\bsConsole_sv64.dll
+    3 named exports, 3 total exports, ordinals 1..3
+    CreateConsoleWindow, DestroyConsoleWindow, GetInterfaceVersion
+  C:\serverside_re\ranking\release\bsConsole_sv64.dll
+    3 named exports, 3 total exports, ordinals 1..3
+    CreateConsoleWindow, DestroyConsoleWindow, GetInterfaceVersion
+  C:\serverside_re\accountinventory\bsConsole_sv64\build\bsConsole_sv64.dll
+    3 named exports, 3 total exports, ordinals 1..3
+    CreateConsoleWindow, DestroyConsoleWindow, GetInterfaceVersion
+  C:\serverside_re\cache\bsConsole_sv64\build\bsConsole_sv64.dll
+    3 named exports, 3 total exports, ordinals 1..3
+    CreateConsoleWindow, DestroyConsoleWindow, GetInterfaceVersion
+
+== GeoData_sv64.dll ==
+  D:\service\ArenaLobby\bin\GeoData_sv64.dll
+    3 named exports, 3 total exports, ordinals 1..3
+    CreateGeoDataProcessor, DestroyGeoDataProcessor, GetInterfaceVersion
+
+== StsMsgSrv64.dll ==
+  D:\service\ArenaLobby\bin\StsMsgSrv64.dll
+    2 named exports, 2 total exports, ordinals 1..2
+    CleanUpStsMsg, CreateStsMsg
+
+== ggauth64_53.dll ==
+  D:\service\ArenaLobby\bin\ggauth64_53.dll
+    3 named exports, 3 total exports, ordinals 1..3
+    GetErrorItems, GlobalFunction, ObjectFunction
+
+== ncguardserver64.dll ==
+  D:\service\ArenaLobby\bin\ncguardserver64.dll
+    0 named exports, 13 total exports, ordinals 1..13
+    
+
+== export-set diffs vs original ==
+
+-- XmlReader_sv64.dll (original has 7 named exports)
+   C:\serverside_re\ranking\XmlReader_sv64\build\XmlReader_sv64.dll
+     missing from reimpl: (none)
+     extra in reimpl:     (none)
+     IDENTICAL export set: True
+   C:\serverside_re\ranking\release\XmlReader_sv64.dll
+     missing from reimpl: (none)
+     extra in reimpl:     (none)
+     IDENTICAL export set: True
+   C:\serverside_re\accountinventory\XmlReader_sv64\build\XmlReader_sv64.dll
+     missing from reimpl: (none)
+     extra in reimpl:     (none)
+     IDENTICAL export set: True
+   C:\serverside_re\postoffice\PostOfficeDaemon\XmlReader_sv64\build\XmlReader_sv64.dll
+     missing from reimpl: (none)
+     extra in reimpl:     (none)
+     IDENTICAL export set: True
+
+-- bsConsole_sv64.dll (original has 3 named exports)
+   C:\serverside_re\ranking\bsConsole_sv64\build\bsConsole_sv64.dll
+     missing from reimpl: (none)
+     extra in reimpl:     (none)
+     IDENTICAL export set: True
+   C:\serverside_re\ranking\release\bsConsole_sv64.dll
+     missing from reimpl: (none)
+     extra in reimpl:     (none)
+     IDENTICAL export set: True
+   C:\serverside_re\accountinventory\bsConsole_sv64\build\bsConsole_sv64.dll
+     missing from reimpl: (none)
+     extra in reimpl:     (none)
+     IDENTICAL export set: True
+   C:\serverside_re\cache\bsConsole_sv64\build\bsConsole_sv64.dll
+     missing from reimpl: (none)
+     extra in reimpl:     (none)
+     IDENTICAL export set: True
