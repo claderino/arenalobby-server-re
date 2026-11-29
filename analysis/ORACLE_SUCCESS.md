@@ -1,0 +1,43 @@
+# Oracle-driven room success path (patched private copy)
+
+All patches were applied with `WriteProcessMemory` to a **private** copy of the
+original ArenaLobby (port 21600). Nothing under `D:\service` was modified.
+
+## Patched branches (RVA in the dumped image)
+
+| RVA | original bytes | patched | effect |
+|---|---|---|---|
+| 0xBEB7 | `0f87dc010000` (ja) | 6×NOP | bypass attraction range check |
+| 0xBEC0 | `7554` (jne) | 2×NOP | treat any attraction as attraction==1 |
+| 0xBEC9 | `7e08` (jle) | 2×NOP | skip gameMode<1 rejection |
+| 0x2BB14 | `0f8ea9040000` (jle) | 6×NOP | skip team-count<1 rejection (Room::CreateRoom) |
+| 0x8DAD | `745b` (je) | `eb5b` (jmp) | dispatch any attraction to the attraction==1 task queue |
+
+Patch tool: `tests/patch_attraction.py`; driver: `tests/probe_room_success.py`.
+Note: a near `jcc` is **6 bytes**; patching only 2 bytes crashes the process
+(minidump `...173252.dmp` documents this failure).
+
+## Recovered success-path wire/log behaviour
+
+With the patches and the synthesized fragmented CreateRoom request, the oracle
+reaches the RoomTask success path and logs:
+
+```
+RoomManager.cpp,408,(debug),[room], room create success(new room), room-id:1,
+  band:0, detail:0, reserveKey:0x0, attr:0, mode:0, state:0,
+  allowSpectate:1, reinforce:[N:N], map:0[0,0,0]
+```
+
+No reply packet is sent for CreateRoom. Subsequent match requests on a fresh
+session produce the original's *room-lookup failure* diagnostics and the same
+failure replies already implemented in the reconstruction:
+
+```
+ready to match failed; cannot find room, pc-arena-lobby-id:0x1, pcDbId:0x2
+retrieve waiting number failed; cannot find room, pc-arena-lobby-id:0x1, pcDbId:0x2
+cancel matching failed; cannot find room, pc-arena-lobby-id:0x1, pcDbId:0x2, cancel-reason:5
+```
+
+Varying `pcDbId` (0x1/0x2/0x20000/0x20100) still misses the room, so the room
+key includes additional fields not recovered from the synthesized request.
+The success-side matchResult broadcast is therefore still not captured.
