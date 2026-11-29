@@ -96,4 +96,9 @@ room-create packet could be synthesized. A direct search of
 or ASCII wire-format literals (`analysis/find_matchresult.py`,
 `formats_in_matching.py`, `dat_formats_matching.py`), so the matchResult
 payload is composed elsewhere and its bytes cannot be recovered from that
-function range alone.
+function range alone. A broader search of the sibling GameDaemon
+decompilation found the receiving handler
+`HandleArenaLobbyArenaCreateRoomNotify` (`analysis/search_gamed_formats.py`,
+`arena_notify_format.py`), but its body contains no literal wire format either
+— the decoder is configured elsewhere — so the broadcast format remains
+unrecovered.
